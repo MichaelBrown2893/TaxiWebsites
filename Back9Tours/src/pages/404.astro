@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+---
+
+<Layout title="Page not found" description="This page doesn't exist." noindex>
+  <PageHero
+    eyebrow="404"
+    title="Page not found"
+    lead="This page has moved or doesn't exist. You can go to the home page or book a golf transfer now."
+  >
+    <Cta onDark />
+  </PageHero>
+</Layout>

@@ -1,0 +1,76 @@
+export const business = {
+  name: 'St Andrews Airport Transfer',
+  // Parked by the owner; must be added to the footer before launch if the business is a limited company.
+  legalName: null as string | null,
+  url: 'https://www.standrewsairporttransfer.co.uk',
+  phone: { display: '07817 461979', href: 'tel:+447817461979' },
+  landline: { display: '01334 767676', href: 'tel:+441334767676' },
+  email: 'standrewsairporttransfer@gmail.com',
+  address: {
+    street: '23 Smithy Road',
+    locality: 'Balmullo, St Andrews',
+    region: 'Fife',
+    postcode: 'KY16 0BG',
+    country: 'GB',
+  },
+  areaServed: ['St Andrews', 'Fife', 'Edinburgh Airport', 'Glasgow Airport'],
+  hours: 'Any time, pre-booked',
+  facebook: 'https://www.facebook.com/StAndrewsAirportTransfer/',
+  sister: {
+    name: 'Calvin Cab',
+    url: 'https://calvincab.co.uk/',
+    golfUrl: 'https://calvincab.co.uk/golf-course-taxi/',
+  },
+};
+
+export type Fare = { destination: string; price: number; href?: string };
+
+// TODO(owner): confirm per vehicle or per person, MG5 vs Trafic price, one-way, and night/weekend rates.
+export const airportFares: Fare[] = [
+  { destination: 'Edinburgh Airport', price: 165, href: '/edinburgh-airport-to-st-andrews/' },
+  { destination: 'Glasgow Airport', price: 210, href: '/glasgow-airport-to-st-andrews/' },
+];
+
+export const golfFares: Fare[] = [
+  { destination: 'Carnoustie', price: 80, href: '/golf-transfers/carnoustie/' },
+  { destination: 'Gleneagles', price: 150, href: '/golf-transfers/gleneagles/' },
+];
+
+export const localFaresViaSister: Fare[] = [
+  { destination: 'Leuchars', price: 20 },
+  { destination: 'Kingsbarns', price: 30 },
+  { destination: 'Dundee', price: 40 },
+];
+
+export const meetAndGreetPrice = 20;
+export const perMileRate = 3;
+
+export function fareFor(fares: Fare[], destination: string): number {
+  const fare = fares.find((item) => item.destination === destination);
+  if (!fare) throw new Error(`No fare for ${destination}`);
+  return fare.price;
+}
+
+export const airportIncluded = [
+  'Flight tracking, so your driver knows when you land',
+  `Meet-and-greet with a name board, £${meetAndGreetPrice} extra`,
+  'Room for golf clubs and luggage',
+  'Luggage trailer for groups',
+  'Pay by card, cash, online or on account',
+];
+
+export const golfIncluded = [
+  'Room for golf clubs',
+  '8-seat Renault Trafics for groups',
+  'Luggage trailer when you need more space',
+  'Pay by card, cash, online or on account',
+];
+
+export const fleet = [
+  { name: 'MG5', passengers: 4 },
+  { name: 'Renault Trafic', passengers: 8, count: 2 },
+];
+
+export const paymentMethods = ['Cash', 'Card in the car', 'Online in advance', 'Invoice or account', 'Bank transfer'];
+
+export const driverChecks = ['Fife Council licensed', 'PVG checked', 'Local knowledge', 'Regular vehicle inspections'];

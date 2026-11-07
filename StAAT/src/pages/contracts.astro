@@ -1,0 +1,96 @@
+---
+import { Building2, FileText, Route, ShieldCheck } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import contractsImage from '../assets/photos/contracts.jpg';
+import { business, driverChecks } from '../data/business';
+
+const reasons = [
+  {
+    icon: Building2,
+    title: 'Hotels and tour operators',
+    text: 'Airport and golf transfers for your guests and groups, booked ahead.',
+  },
+  {
+    icon: FileText,
+    title: 'On account',
+    text: 'Invoice and account billing, so nobody pays in the car.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Checked and compliant',
+    text: 'Fife Council licensed, PVG checked drivers, and Fife Council schools compliant.',
+  },
+  {
+    icon: Route,
+    title: 'Local and long distance',
+    text: `Airports and golf with us, and local runs around St Andrews with ${business.sister.name}.`,
+  },
+];
+---
+
+<Layout
+  title="Contract and account transport"
+  description="Contract and account transport for hotels, tour operators, businesses and schools in St Andrews and Fife. Fife Council licensed and schools compliant."
+>
+  <PageHero
+    eyebrow="Contracts"
+    title="Contract and account transport"
+    lead="Regular, reliable transport for hotels, tour operators, businesses and schools, billed on account."
+    image={contractsImage}
+  >
+    <div class="actions">
+      <a class="btn btn-primary btn-lg" href={business.phone.href}>Call {business.phone.display}</a>
+      <a class="btn btn-ghost-light btn-lg" href={`mailto:${business.email}`}>Email us</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Working with us</p>
+        <h2>Transport you can plan around</h2>
+      </div>
+      <div class="feature-grid">
+        {
+          reasons.map((reason) => {
+            const Icon = reason.icon;
+            return (
+              <div class="feature">
+                <span class="icon-badge">
+                  <Icon size={22} />
+                </span>
+                <h3>{reason.title}</h3>
+                <p>{reason.text}</p>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container grid grid-2">
+      <div class="prose">
+        <h2>Talk to us about a contract</h2>
+        <p>
+          Tell us what you need: regular airport runs for guests, golf transfers for groups, or school transport. We'll
+          work out the details with you.
+        </p>
+        <div class="actions">
+          <a class="btn btn-dark" href={business.phone.href}>Call {business.phone.display}</a>
+          <a class="btn btn-ghost" href={`mailto:${business.email}`}>{business.email}</a>
+        </div>
+      </div>
+      <div class="card">
+        <span class="icon-badge"><ShieldCheck size={22} /></span>
+        <h3>Checks and standards</h3>
+        <ul class="checklist">
+          {driverChecks.map((check) => <li>{check}</li>)}
+          <li>Fife Council schools compliant</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,51 @@
+---
+import JourneyPage from '../../components/JourneyPage.astro';
+import golfImage from '../../assets/photos/golf.jpg';
+import { fareFor, golfFares, golfIncluded, paymentMethods } from '../../data/business';
+
+const fare = fareFor(golfFares, 'Carnoustie');
+
+const faqs = [
+  {
+    question: 'How much is a transfer from St Andrews to Carnoustie?',
+    answer: `A fixed £${fare}, confirmed when you book.`,
+  },
+  {
+    question: 'How long does it take?',
+    answer: 'Under an hour.',
+  },
+  {
+    question: 'Is there room for golf clubs?',
+    answer: 'Yes. Tell us how many bags when you book, and we will send the right vehicle.',
+  },
+  {
+    question: 'How do I pay?',
+    answer: `${paymentMethods.join(', ')}.`,
+  },
+];
+---
+
+<JourneyPage
+  metaTitle="Carnoustie golf transfer from St Andrews"
+  description={`Golf transfers from St Andrews to Carnoustie Golf Links for a fixed £${fare}. Room for clubs, groups of up to 8.`}
+  eyebrow="Golf transfer"
+  title="St Andrews to Carnoustie"
+  lead={`A golf transfer from St Andrews to Carnoustie Golf Links for a fixed £${fare}, with room for your clubs.`}
+  image={golfImage}
+  destination="Carnoustie"
+  fare={fare}
+  journeyTime="Under an hour"
+  included={golfIncluded}
+  faqs={faqs}
+>
+  <h2>Across the Tay to Carnoustie</h2>
+  <p>
+    Carnoustie Golf Links, in Angus, is under an hour from St Andrews. We collect you and your clubs from your hotel
+    and take you straight to the course.
+  </p>
+  <h2>Golfers and groups</h2>
+  <p>
+    Our 8-seat Renault Trafics take a four-ball and their clubs, and we have a luggage trailer when there's more to
+    carry.
+  </p>
+</JourneyPage>

@@ -1,0 +1,114 @@
+---
+import { Flag, Luggage, Route } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import EtoFrame from '../components/EtoFrame.astro';
+import Cta from '../components/Cta.astro';
+import golfImage from '../assets/photos/golf.jpg';
+import { business, localFares } from '../data/business';
+
+const kingsbarns = localFares.find((fare) => fare.destination === 'Kingsbarns');
+
+const courses = [
+  'The Old Course and the other St Andrews Links courses',
+  'The Castle Course',
+  "The Duke's",
+  'Fairmont St Andrews',
+  `Kingsbarns Golf Links${kingsbarns ? `, fixed fare £${kingsbarns.price}` : ''}`,
+];
+
+const faqs = [
+  {
+    question: 'Is there room for golf clubs?',
+    answer:
+      'Yes. Tell us how many bags when you book. Our 8-seat Renault Trafics take groups with full sets of clubs, and we have a luggage trailer when you need more space.',
+  },
+  {
+    question: 'How much is a taxi from St Andrews to Kingsbarns?',
+    answer: `A fixed fare of £${kingsbarns?.price}.`,
+  },
+  {
+    question: 'Can you take us to Carnoustie or Gleneagles?',
+    answer: `Yes. Longer golf transfers are run by our sister company, ${business.sister.name}, with the same drivers and vehicles.`,
+  },
+  {
+    question: 'How do I pay?',
+    answer: 'By cash, card in the car, online in advance, or on account.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
+---
+
+<Layout
+  title="Golf course taxi in St Andrews"
+  description="Taxi from your St Andrews hotel to the Old Course, the Castle Course, the Duke's, Fairmont or Kingsbarns (£30). Room for clubs, groups of up to 8."
+  schema={[faqSchema]}
+>
+  <PageHero
+    eyebrow="Golf"
+    title="Golf course taxi in St Andrews"
+    lead="From your hotel to the first tee and back again. Book ahead for your tee time, or call any time."
+    image={golfImage}
+  >
+    <Cta onDark />
+  </PageHero>
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <div>
+        <span class="icon-badge"><Flag size={22} /></span>
+        <h2>Courses we cover</h2>
+        <ul class="checklist">
+          {courses.map((course) => <li>{course}</li>)}
+        </ul>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <span class="icon-badge"><Luggage size={22} /></span>
+          <h3>Groups and clubs</h3>
+          <p>
+            Travelling as a four-ball or a bigger group? Our 8-seat Renault Trafics take golfers and their clubs, with a
+            luggage trailer when you need the extra space.
+          </p>
+        </div>
+        <div class="callout">
+          <span class="icon-badge"><Route size={22} /></span>
+          <h3>Playing further afield?</h3>
+          <p>
+            Carnoustie, Gleneagles and courses across Scotland are covered by our sister company,{' '}
+            <a href={business.sister.url}>{business.sister.name}</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container grid grid-2">
+      <div class="faq">
+        <h2>Questions</h2>
+        {
+          faqs.map((faq) => (
+            <details>
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+      <div>
+        <h2>Book your golf taxi</h2>
+        <EtoFrame />
+      </div>
+    </div>
+  </section>
+</Layout>

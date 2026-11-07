@@ -1,0 +1,82 @@
+---
+import { CalendarCheck, Mail, MapPin, Phone } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { business } from '../data/business';
+
+const { street, locality, region, postcode } = business.address;
+---
+
+<Layout
+  title="Contact"
+  description="Contact St Andrews Airport Transfer: call 07817 461979 or 01334 767676, email us, or book online."
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Contact us"
+    lead="The quickest way to book is online. For anything else, call or email us."
+  />
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="card">
+        <span class="icon-badge"><CalendarCheck size={22} /></span>
+        <h2 class="card-heading">Book</h2>
+        <p>Get a fixed price and book in a couple of minutes.</p>
+        <a class="btn btn-primary" href="/book/">Book online</a>
+      </div>
+      <div class="card">
+        <span class="icon-badge"><Phone size={22} /></span>
+        <h2 class="card-heading">Call</h2>
+        <p>
+          <a class="phone" href={business.phone.href}>{business.phone.display}</a><br />
+          <a class="phone-secondary" href={business.landline.href}>{business.landline.display}</a>
+        </p>
+        <p class="note">{business.hours}</p>
+      </div>
+      <div class="card">
+        <span class="icon-badge"><Mail size={22} /></span>
+        <h2 class="card-heading">Email</h2>
+        <p><a class="email" href={`mailto:${business.email}`}>{business.email}</a></p>
+      </div>
+      <div class="card">
+        <span class="icon-badge"><MapPin size={22} /></span>
+        <h2 class="card-heading">Find us</h2>
+        <p>
+          {street}<br />
+          {locality}<br />
+          {region} {postcode}
+        </p>
+        <p><a href={business.facebook} rel="noopener">Facebook</a></p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    gap: clamp(1.25rem, 1rem + 1vw, 2rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+
+  .card-heading {
+    font-size: 1.35rem;
+  }
+
+  .phone {
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .phone-secondary {
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .email {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+</style>

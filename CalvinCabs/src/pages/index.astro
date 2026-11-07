@@ -1,0 +1,403 @@
+---
+import { Image } from 'astro:assets';
+import {
+  ArrowRight,
+  CalendarCheck,
+  Clock,
+  CreditCard,
+  Luggage,
+  MapPin,
+  Package,
+  Plane,
+  ShieldCheck,
+  Tag,
+} from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import EtoFrame from '../components/EtoFrame.astro';
+import FareTable from '../components/FareTable.astro';
+import Cta from '../components/Cta.astro';
+import heroImage from '../assets/photos/hero.jpg';
+import golfImage from '../assets/photos/golf.jpg';
+import studentsImage from '../assets/photos/students.jpg';
+import toursImage from '../assets/photos/tours.jpg';
+import vans from '../assets/vans.jpg';
+import { business, localFares, perMileRate, airportFaresViaSister } from '../data/business';
+
+const trust = [
+  { icon: ShieldCheck, label: 'Fife Council licensed' },
+  { icon: Tag, label: 'Fixed fares' },
+  { icon: Clock, label: 'Available any time' },
+];
+
+const steps = [
+  { icon: MapPin, title: 'Tell us the journey', text: 'Pickup, drop-off, date and time.' },
+  { icon: Tag, title: 'Get a fixed price', text: 'You see the fare before you book.' },
+  { icon: CalendarCheck, title: 'Confirm', text: "You're sent a confirmation, with updates if anything changes." },
+];
+
+const services = [
+  {
+    href: '/golf-course-taxi/',
+    title: 'Golf course taxi',
+    text: 'Hotel to the first tee and back, with room for clubs.',
+    image: golfImage,
+  },
+  {
+    href: '/student-shuttle/',
+    title: 'Student shuttle',
+    text: 'University of St Andrews students and their luggage, at the start and end of term.',
+    image: studentsImage,
+  },
+  {
+    href: '/tours/',
+    title: 'Tours and day trips',
+    text: 'Private trips around St Andrews and Fife for up to 8 people.',
+    image: toursImage,
+  },
+];
+
+const reasons = [
+  {
+    icon: ShieldCheck,
+    title: 'Licensed and checked',
+    text: 'Fife Council licensed, PVG checked drivers with local knowledge.',
+  },
+  {
+    icon: Luggage,
+    title: 'Room for clubs and luggage',
+    text: '8-seat Renault Trafics and a luggage trailer for groups.',
+  },
+  {
+    icon: CreditCard,
+    title: 'Pay how you like',
+    text: 'Cash, card in the car, online in advance or on account.',
+  },
+  {
+    icon: Clock,
+    title: 'Any time',
+    text: 'On demand or pre-booked, day or night.',
+  },
+];
+---
+
+<Layout
+  title="Calvin Cab | Taxi service in St Andrews"
+  description="Local taxis in St Andrews: hotel to golf course, around town and to the station. Fixed fares, book online any time or call 01334 767676."
+>
+  <PageHero
+    home
+    eyebrow="St Andrews · Fife"
+    title="Your local taxi in St Andrews"
+    lead="Hotel to golf course, town to station, and every local journey in between. Fixed fares and friendly local drivers, any time."
+    image={heroImage}
+  >
+    <Cta onDark bookHref="#book" />
+    <ul class="hero-trust">
+      {
+        trust.map((item) => {
+          const Icon = item.icon;
+          return (
+            <li>
+              <Icon size={20} />
+              {item.label}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </PageHero>
+
+  <section id="book" class="section section-dark booking">
+    <div class="container booking-grid">
+      <div>
+        <p class="eyebrow">Book online</p>
+        <h2>Get a fixed price and book in minutes</h2>
+        <ol class="steps">
+          {
+            steps.map((step) => {
+              const Icon = step.icon;
+              return (
+                <li>
+                  <span class="icon-badge">
+                    <Icon size={22} />
+                  </span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </div>
+                </li>
+              );
+            })
+          }
+        </ol>
+        <p class="booking-airport">
+          <Plane size={18} />
+          <span>Going to the airport? <a href={business.sister.url}>Book with {business.sister.name}</a></span>
+        </p>
+      </div>
+      <EtoFrame />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">What we do</p>
+        <h2>Local journeys, done properly</h2>
+      </div>
+      <div class="grid grid-3">
+        {
+          services.map((service) => (
+            <a class="photo-card" href={service.href}>
+              <Image
+                src={service.image}
+                alt=""
+                class="photo-card-img"
+                widths={[400, 700]}
+                sizes="(max-width: 64rem) 100vw, 24rem"
+              />
+              <div class="photo-card-body">
+                <h3>{service.title}</h3>
+                <p>{service.text}</p>
+                <span class="card-link">
+                  Find out more <ArrowRight size={16} />
+                </span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+      <p class="services-extra">
+        <Package size={20} />
+        <span>We also carry <a href="/parcels/">parcels and documents</a>.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container grid grid-2">
+      <div>
+        <p class="eyebrow">Fares</p>
+        <h2>Fixed local fares</h2>
+        <p class="lead">No surprises. Your price is confirmed when you book.</p>
+        <FareTable fares={localFares} caption="Fixed fares from St Andrews" />
+        <p class="note fares-note">
+          Other journeys are around £{perMileRate} a mile. <a href="/fares/">See all fares</a>.
+        </p>
+      </div>
+      <div class="callout">
+        <span class="icon-badge"><Plane size={22} /></span>
+        <h3>Heading to the airport?</h3>
+        <p>Airport runs are handled by our sister company, {business.sister.name}. Same drivers, same vehicles.</p>
+        <ul class="airport-fares">
+          {
+            airportFaresViaSister.map((fare) => (
+              <li>
+                <span>{fare.destination}</span>
+                <strong>£{fare.price}</strong>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="btn btn-primary" href={business.sister.url}>
+          Book an airport transfer <ArrowRight size={18} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Why Calvin Cab</p>
+        <h2>Local drivers you can rely on</h2>
+        <p>Punctuality and friendliness are what we're proud of.</p>
+      </div>
+      <div class="grid grid-2 why">
+        <figure class="vehicles">
+          <Image
+            src={vans}
+            alt="Two silver Renault Trafic minibuses with luggage trailers"
+            widths={[480, 800, 1200]}
+            sizes="(max-width: 64rem) 100vw, 36rem"
+          />
+          <figcaption>Our fleet: an MG5 for up to 4 passengers and two 8-seat Renault Trafics.</figcaption>
+        </figure>
+        <div class="feature-grid">
+          {
+            reasons.map((reason) => {
+              const Icon = reason.icon;
+              return (
+                <div class="feature">
+                  <span class="icon-badge">
+                    <Icon size={22} />
+                  </span>
+                  <h3>{reason.title}</h3>
+                  <p>{reason.text}</p>
+                </div>
+              );
+            })
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <h2>Ready when you are</h2>
+      <div class="actions">
+        <a class="btn btn-dark btn-lg" href="#book">Book online</a>
+        <a class="btn btn-ghost btn-lg" href={business.phone.href}>Call {business.phone.display}</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .booking {
+    scroll-margin-top: 4rem;
+  }
+
+  .booking-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    align-items: start;
+    gap: clamp(2rem, 1.5rem + 3vw, 4rem);
+  }
+
+  .steps {
+    display: grid;
+    gap: 1.25rem;
+    margin: 2rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .steps li {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .steps h3 {
+    margin: 0.1rem 0 0.2rem;
+  }
+
+  .steps p {
+    margin: 0;
+  }
+
+  .booking-airport {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+  }
+
+  .booking-airport svg {
+    color: var(--accent);
+  }
+
+  .photo-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      box-shadow 0.2s,
+      transform 0.2s;
+  }
+
+  .photo-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+  }
+
+  .photo-card-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .photo-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.35rem 1.5rem 1.5rem;
+  }
+
+  .photo-card-body p {
+    flex: 1;
+    color: var(--muted);
+  }
+
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 700;
+    color: var(--brand);
+  }
+
+  .services-extra {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 2rem 0 0;
+    color: var(--muted);
+  }
+
+  .services-extra svg {
+    color: var(--brand);
+  }
+
+  .fares-note {
+    margin-top: 0.9rem;
+  }
+
+  .airport-fares {
+    display: grid;
+    gap: 0.5rem;
+    margin: 1.25rem 0 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .airport-fares li {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  }
+
+  .airport-fares strong {
+    color: var(--accent);
+  }
+
+  .why {
+    align-items: center;
+  }
+
+  .vehicles {
+    margin: 0;
+  }
+
+  .vehicles img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .vehicles figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.925rem;
+    color: var(--muted);
+  }
+</style>

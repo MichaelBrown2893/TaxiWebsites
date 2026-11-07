@@ -1,0 +1,27 @@
+---
+import { Package, Phone } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { business } from '../data/business';
+---
+
+<Layout
+  title="Parcel and courier service"
+  description="Calvin Cab carries parcels and documents as well as passengers in St Andrews and Fife. Call 01334 767676 to arrange."
+>
+  <PageHero eyebrow="Parcels" title="Parcel and courier service" lead="As well as passengers, we carry parcels and documents.">
+    <div class="actions">
+      <a class="btn btn-primary btn-lg" href={business.phone.href}><Phone size={18} /> Call {business.phone.display}</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="card narrow">
+        <span class="icon-badge"><Package size={22} /></span>
+        <h2>Arranging a delivery</h2>
+        <p>Call us with the collection and delivery addresses and when it needs to arrive, and we'll arrange it.</p>
+      </div>
+    </div>
+  </section>
+</Layout>

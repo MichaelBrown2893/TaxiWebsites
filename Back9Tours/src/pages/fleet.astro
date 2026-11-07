@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import { Car, Luggage, Users } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import vans from '../assets/vans.jpg';
+---
+
+<Layout
+  title="Our fleet"
+  description="Golf transport vehicles: two 8-seat Renault Trafics with a luggage trailer for clubs, and an MG5 for up to 4."
+>
+  <PageHero eyebrow="Fleet" title="Vehicles built for golfers" lead="Room for the group, and room for the clubs.">
+    <Cta onDark />
+  </PageHero>
+
+  <section class="section">
+    <div class="container grid grid-2 fleet">
+      <Image
+        src={vans}
+        alt="Two silver Renault Trafic minibuses with Back9Tours luggage trailers"
+        widths={[480, 800, 1200]}
+        sizes="(max-width: 56rem) 100vw, 36rem"
+        class="fleet-photo"
+      />
+      <div class="stack">
+        <div class="card">
+          <span class="icon-badge"><Users size={22} /></span>
+          <h3>2 × Renault Trafic</h3>
+          <p>8 passengers each. A four-ball and their clubs, or a bigger group across two vehicles.</p>
+        </div>
+        <div class="card">
+          <span class="icon-badge"><Luggage size={22} /></span>
+          <h3>Luggage trailer</h3>
+          <p>Extra space for clubs and luggage when the group needs it.</p>
+        </div>
+        <div class="card">
+          <span class="icon-badge"><Car size={22} /></span>
+          <h3>MG5</h3>
+          <p>Up to 4 passengers. Our electric or hybrid option.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .fleet {
+    align-items: start;
+  }
+
+  .fleet-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+</style>

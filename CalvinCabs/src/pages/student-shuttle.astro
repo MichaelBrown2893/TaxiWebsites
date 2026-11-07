@@ -1,0 +1,47 @@
+---
+import { GraduationCap, Plane } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import studentsImage from '../assets/photos/students.jpg';
+import { business, airportFaresViaSister } from '../data/business';
+---
+
+<Layout
+  title="Student shuttle in St Andrews"
+  description="Taxis for University of St Andrews students and their luggage, at the start and end of term. Book online any time or call 01334 767676."
+>
+  <PageHero
+    eyebrow="Students"
+    title="Student shuttle in St Andrews"
+    lead="Moving in, heading home or catching a flight at the end of term, we get University of St Andrews students and their luggage where they need to be."
+    image={studentsImage}
+  >
+    <Cta onDark />
+  </PageHero>
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <div class="prose">
+        <span class="icon-badge"><GraduationCap size={22} /></span>
+        <h2>Book early for term dates</h2>
+        <p>
+          We're busiest when the university opens and closes, so book ahead if you know your dates. We look after new
+          students arriving in St Andrews, luggage and all.
+        </p>
+        <p>Groups of friends can share one of our 8-seat vehicles.</p>
+      </div>
+      <div class="callout">
+        <span class="icon-badge"><Plane size={22} /></span>
+        <h3>Flying home?</h3>
+        <p>Airport runs are handled by our sister company, {business.sister.name}.</p>
+        <ul class="checklist">
+          {airportFaresViaSister.map((fare) => <li>{fare.destination}: £{fare.price}</li>)}
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href={business.sister.url}>Book an airport transfer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

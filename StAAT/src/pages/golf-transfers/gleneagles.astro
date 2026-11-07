@@ -1,0 +1,52 @@
+---
+import JourneyPage from '../../components/JourneyPage.astro';
+import golfImage from '../../assets/photos/golf.jpg';
+import { fareFor, golfFares, golfIncluded, paymentMethods } from '../../data/business';
+
+const fare = fareFor(golfFares, 'Gleneagles');
+const journeyTime = 'About an hour';
+
+const faqs = [
+  {
+    question: 'How much is a transfer from St Andrews to Gleneagles?',
+    answer: `A fixed £${fare}, confirmed when you book.`,
+  },
+  {
+    question: 'How long does it take?',
+    answer: 'About an hour, depending on traffic.',
+  },
+  {
+    question: 'Is there room for golf clubs?',
+    answer: 'Yes. Tell us how many bags when you book, and we will send the right vehicle.',
+  },
+  {
+    question: 'How do I pay?',
+    answer: `${paymentMethods.join(', ')}.`,
+  },
+];
+---
+
+<JourneyPage
+  metaTitle="Gleneagles golf transfer from St Andrews"
+  description={`Golf transfers from St Andrews to Gleneagles for a fixed £${fare}. Room for clubs, groups of up to 8.`}
+  eyebrow="Golf transfer"
+  title="St Andrews to Gleneagles"
+  lead={`A golf transfer from St Andrews to Gleneagles for a fixed £${fare}, with room for your clubs.`}
+  image={golfImage}
+  destination="Gleneagles"
+  fare={fare}
+  journeyTime={journeyTime}
+  included={golfIncluded}
+  faqs={faqs}
+>
+  <h2>St Andrews to Gleneagles, door to door</h2>
+  <p>
+    Gleneagles, in Perthshire, is about an hour from St Andrews. We collect you and your clubs from your hotel and
+    take you straight to the course.
+  </p>
+  <h2>Golfers and groups</h2>
+  <p>
+    Our 8-seat Renault Trafics take a four-ball and their clubs, and we have a luggage trailer when there's more to
+    carry.
+  </p>
+</JourneyPage>

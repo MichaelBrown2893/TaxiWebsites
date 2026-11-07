@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import EtoFrame from '../components/EtoFrame.astro';
+---
+
+<Layout title="My account" description="Manage your Calvin Cab bookings." noindex>
+  <PageHero eyebrow="Your account" title="My account" lead="Sign in to see and manage your bookings." />
+
+  <section class="section section-alt">
+    <div class="container account">
+      <EtoFrame page="customer" title="Calvin Cab customer account" height={700} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .account {
+    max-width: 56rem;
+  }
+</style>

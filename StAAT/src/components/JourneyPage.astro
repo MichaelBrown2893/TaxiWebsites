@@ -1,0 +1,159 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Clock, Tag, Users } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from './PageHero.astro';
+import EtoFrame from './EtoFrame.astro';
+import Cta from './Cta.astro';
+import { business } from '../data/business';
+
+type Faq = { question: string; answer: string };
+
+interface Props {
+  metaTitle: string;
+  description: string;
+  eyebrow: string;
+  title: string;
+  lead: string;
+  image: ImageMetadata;
+  destination: string;
+  fare: number;
+  journeyTime?: string;
+  included: string[];
+  faqs: Faq[];
+}
+
+const { metaTitle, description, eyebrow, title, lead, image, destination, fare, journeyTime, included, faqs } =
+  Astro.props;
+
+const facts = [
+  { icon: Tag, label: 'Fixed fare', value: `£${fare}` },
+  ...(journeyTime ? [{ icon: Clock, label: 'Journey time', value: journeyTime }] : []),
+  { icon: Users, label: 'Passengers', value: 'Up to 8' },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: title,
+  provider: { '@id': `${business.url}/#business` },
+  areaServed: ['St Andrews', destination],
+  offers: { '@type': 'Offer', price: fare, priceCurrency: 'GBP' },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
+---
+
+<Layout title={metaTitle} description={description} schema={[serviceSchema, faqSchema]}>
+  <PageHero eyebrow={eyebrow} title={title} lead={lead} image={image}>
+    <Cta onDark bookHref="#book" />
+  </PageHero>
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <div class="prose">
+        <slot />
+      </div>
+      <aside class="card fare-card" aria-label={`${destination} transfer details`}>
+        <ul class="facts">
+          {
+            facts.map((fact) => {
+              const Icon = fact.icon;
+              return (
+                <li>
+                  <span class="icon-badge">
+                    <Icon size={20} />
+                  </span>
+                  <span>
+                    <span class="fact-label">{fact.label}</span>
+                    <strong class="fact-value">{fact.value}</strong>
+                  </span>
+                </li>
+              );
+            })
+          }
+        </ul>
+        <h2 class="included-heading">What's included</h2>
+        <ul class="checklist">
+          {included.map((item) => <li>{item}</li>)}
+        </ul>
+        <a class="btn btn-primary btn-lg fare-card-cta" href="#book">Book this transfer</a>
+      </aside>
+    </div>
+  </section>
+
+  <section id="book" class="section section-alt journey-book">
+    <div class="container grid grid-2">
+      <div class="faq">
+        <h2>Questions</h2>
+        {
+          faqs.map((faq) => (
+            <details>
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+      <div>
+        <h2>Book your transfer</h2>
+        <EtoFrame />
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .fare-card {
+    align-self: start;
+    box-shadow: var(--shadow);
+  }
+
+  .facts {
+    display: grid;
+    gap: 1rem;
+    margin: 0 0 1.75rem;
+    padding: 0 0 1.5rem;
+    border-bottom: 1px solid var(--line);
+    list-style: none;
+  }
+
+  .facts li {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .fact-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .fact-value {
+    font-size: 1.35rem;
+    color: var(--brand-deep);
+  }
+
+  .included-heading {
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .fare-card-cta {
+    width: 100%;
+    margin-top: 1.75rem;
+  }
+
+  .journey-book {
+    scroll-margin-top: 4rem;
+  }
+</style>

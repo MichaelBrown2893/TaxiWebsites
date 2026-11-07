@@ -1,0 +1,74 @@
+---
+interface Props {
+  onDark?: boolean;
+}
+
+const { onDark = false } = Astro.props;
+---
+
+<span class:list={['logo', { 'logo-on-dark': onDark }]}>
+  <svg class="logo-mark" viewBox="0 0 32 46" aria-hidden="true">
+    <circle cx="16" cy="11" r="9"></circle>
+    <path class="logo-tee" d="M8 23h16l-5 4v10a3 3 0 0 1-6 0V27z"></path>
+    <rect class="logo-ground" x="0" y="42" width="32" height="2.5" rx="1.25"></rect>
+  </svg>
+  <span class="logo-text">
+    <span class="logo-name">BACK<span class="logo-nine">9</span>TOURS</span>
+    <span class="logo-sub">&amp; Transfers</span>
+  </span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--brand-deep);
+  }
+
+  .logo-mark {
+    width: 24px;
+    height: 35px;
+    fill: currentColor;
+  }
+
+  .logo-tee {
+    fill: var(--accent);
+  }
+
+  .logo-ground {
+    opacity: 0.35;
+  }
+
+  .logo-text {
+    display: grid;
+    line-height: 1;
+  }
+
+  .logo-name {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  .logo-nine {
+    color: var(--accent);
+  }
+
+  .logo-sub {
+    margin-top: 0.25rem;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .logo-on-dark {
+    color: #fff;
+  }
+
+  .logo-on-dark .logo-sub {
+    color: var(--on-dark-muted);
+  }
+</style>

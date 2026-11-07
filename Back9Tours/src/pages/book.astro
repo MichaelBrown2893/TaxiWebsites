@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import EtoFrame from '../components/EtoFrame.astro';
+---
+
+<Layout
+  title="Book a golf transfer"
+  description="Book a golf transfer from St Andrews online. Fixed fares, confirmed before you book."
+>
+  <PageHero
+    eyebrow="Book online"
+    title="Book a golf transfer"
+    lead="Course transfers and days out from St Andrews. You'll see a fixed price before you confirm."
+  />
+
+  <section class="section section-alt">
+    <div class="container book">
+      <EtoFrame page="booking" height={900} />
+      <p class="note book-note">
+        Planning several days of golf? <a href="/golf-trips/">Get a quote for your whole trip</a>.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .book {
+    max-width: 56rem;
+  }
+
+  .book-note {
+    margin-top: 1.25rem;
+    text-align: center;
+  }
+</style>

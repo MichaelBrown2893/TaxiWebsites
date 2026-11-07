@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import FareTable from '../components/FareTable.astro';
+import Cta from '../components/Cta.astro';
+import { business, localFares, perMileRate, airportFaresViaSister, paymentMethods } from '../data/business';
+---
+
+<Layout
+  title="Fares"
+  description="Fixed taxi fares from St Andrews: Leuchars £20, Kingsbarns £30, Dundee £40. Other journeys around £3 a mile."
+>
+  <PageHero
+    eyebrow="Fares"
+    title="Fixed fares"
+    lead="Fixed fares for local journeys from St Andrews. Your price is confirmed when you book."
+  >
+    <Cta onDark />
+  </PageHero>
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <div>
+        <h2>Local journeys</h2>
+        <FareTable fares={localFares} caption="Fixed fares from St Andrews" />
+        <p class="note table-note">Other journeys are around £{perMileRate} a mile.</p>
+      </div>
+      <div>
+        <h2>Airports</h2>
+        <FareTable fares={airportFaresViaSister} caption="Airport fares from St Andrews" />
+        <p class="note table-note">
+          Airport transfers are run by our sister company, <a href={business.sister.url}>{business.sister.name}</a>.
+          Meet-and-greet at arrivals with a name board is £20 extra on airport pickups.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>Ways to pay</h2>
+      <ul class="checklist payment-list">
+        {paymentMethods.map((method) => <li>{method}</li>)}
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .table-note {
+    margin-top: 0.9rem;
+  }
+
+  .payment-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  }
+</style>

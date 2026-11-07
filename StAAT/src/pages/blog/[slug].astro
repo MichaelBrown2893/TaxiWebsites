@@ -1,0 +1,96 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Cta from '../../components/Cta.astro';
+import { business } from '../../data/business';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  author: { '@id': `${business.url}/#business` },
+  publisher: { '@id': `${business.url}/#business` },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+
+<Layout title={post.data.title} description={post.data.description} schema={[articleSchema]}>
+  <PageHero eyebrow="Travel guide" title={post.data.title} lead={post.data.description}>
+    <p class="post-meta">
+      <time datetime={post.data.pubDate.toISOString()}>{dateFormat.format(post.data.pubDate)}</time>
+    </p>
+  </PageHero>
+
+  <section class="section">
+    <article class="container article">
+      <Content />
+    </article>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container">
+      <h2>Book your transfer</h2>
+      <p>Fixed fares from St Andrews, confirmed before you book.</p>
+      <Cta onDark />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .post-meta {
+    margin: 1rem 0 0;
+    color: #c9ccd8;
+  }
+
+  .article {
+    max-width: 46rem;
+    font-size: 1.1rem;
+  }
+
+  .article :global(h2) {
+    margin-top: 2.5rem;
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  }
+
+  .article :global(h3) {
+    margin-top: 1.75rem;
+  }
+
+  .article :global(ul),
+  .article :global(ol) {
+    padding-left: 1.25rem;
+  }
+
+  .article :global(li) {
+    margin-bottom: 0.4rem;
+  }
+
+  .article :global(table) {
+    width: 100%;
+    margin: 1.5rem 0;
+    border-collapse: collapse;
+  }
+
+  .article :global(th),
+  .article :global(td) {
+    padding: 0.7rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .article :global(th) {
+    background: var(--surface);
+  }
+</style>

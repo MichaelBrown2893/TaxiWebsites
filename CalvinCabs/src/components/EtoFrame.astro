@@ -1,0 +1,68 @@
+---
+import { business } from '../data/business';
+
+interface Props {
+  page?: 'widget' | 'booking' | 'customer';
+  title?: string;
+  height?: number;
+}
+
+const { page = 'widget', title = 'Book a Calvin Cab', height = 620 } = Astro.props;
+
+// app.calvincab.co.uk's certificate expired on 2025-09-09; the StAAT subdomain serves the same ETO account with Calvin Cab's key.
+const etoOrigin = 'https://app.standrewsairporttransfer.co.uk';
+const siteKey = '9ee296914db73310670c420ab6829633';
+const paths = { widget: '/booking/widget', booking: '/booking', customer: '/customer' };
+const src = `${etoOrigin}${paths[page]}?site_key=${siteKey}&lang=en-GB`;
+---
+
+<div class="eto">
+  <iframe
+    class="eto-frame"
+    src={src}
+    title={title}
+    scrolling="no"
+    allow="geolocation"
+    data-eto-origin={etoOrigin}
+    style={`--frame-height: ${height}px`}
+  ></iframe>
+  <p class="eto-fallback">
+    Form not loading? Call <a href={business.phone.href}>{business.phone.display}</a>.
+  </p>
+</div>
+
+<script is:inline src="/vendor/iframeResizer.min.js"></script>
+<script is:inline>
+  document.querySelectorAll('.eto-frame:not([data-resized])').forEach((frame) => {
+    frame.dataset.resized = 'true';
+    window.iFrameResize?.({ checkOrigin: [frame.dataset.etoOrigin] }, frame);
+  });
+</script>
+
+<style>
+  .eto {
+    padding: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  .eto-frame {
+    display: block;
+    width: 1px;
+    min-width: 100%;
+    height: var(--frame-height);
+    border: 0;
+  }
+
+  .eto-fallback {
+    margin: 0.5rem 0.5rem 0.25rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  .eto-fallback a {
+    color: var(--brand);
+  }
+</style>

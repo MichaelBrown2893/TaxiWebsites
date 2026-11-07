@@ -1,0 +1,43 @@
+---
+import { ShieldCheck } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import vans from '../assets/vans.jpg';
+import { business, driverChecks } from '../data/business';
+---
+
+<Layout
+  title="About us"
+  description="Back9Tours is the golf side of a St Andrews family transport business, alongside St Andrews Airport Transfer and Calvin Cab."
+>
+  <PageHero
+    eyebrow="About"
+    title="About Back9Tours"
+    lead="The golf side of our St Andrews family transport business, focused on getting golfers to their rounds."
+    image={vans}
+  />
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <div class="prose">
+        <h2>Part of the family</h2>
+        <p>
+          Back9Tours runs alongside <a href={business.family.airport.url}>{business.family.airport.name}</a>, which
+          handles airport transfers, and <a href={business.family.local.url}>{business.family.local.name}</a>, which
+          handles local taxis. Same drivers, same vehicles, with Back9Tours focused entirely on golf.
+        </p>
+        <h2>What we're proud of</h2>
+        <p>Punctuality and friendliness.</p>
+        <Cta />
+      </div>
+      <div class="card">
+        <span class="icon-badge"><ShieldCheck size={22} /></span>
+        <h3>Checks and standards</h3>
+        <ul class="checklist">
+          {driverChecks.map((check) => <li>{check}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

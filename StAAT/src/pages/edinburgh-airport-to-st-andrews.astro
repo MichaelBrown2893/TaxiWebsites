@@ -1,0 +1,64 @@
+---
+import JourneyPage from '../components/JourneyPage.astro';
+import airportImage from '../assets/photos/airport.jpg';
+import { airportFares, airportIncluded, fareFor, meetAndGreetPrice, paymentMethods } from '../data/business';
+
+const fare = fareFor(airportFares, 'Edinburgh Airport');
+const journeyTime = 'About 1 hr 15 to 1 hr 30';
+
+const faqs = [
+  {
+    question: 'How much is a transfer from Edinburgh Airport to St Andrews?',
+    answer: `A fixed £${fare}, confirmed when you book.`,
+  },
+  {
+    question: 'How long does it take?',
+    answer: 'About 1 hour 15 minutes to 1 hour 30 minutes, depending on traffic.',
+  },
+  {
+    question: 'What if my flight is delayed?',
+    answer: 'We track your flight, so your driver knows when you have actually landed.',
+  },
+  {
+    question: 'Can you meet us in arrivals?',
+    answer: `Yes. Meet-and-greet with a name board is £${meetAndGreetPrice} extra.`,
+  },
+  {
+    question: 'Can you take us to the airport from St Andrews?',
+    answer: 'Yes. We collect from anywhere in St Andrews for departures too.',
+  },
+  {
+    question: 'How do I pay?',
+    answer: `${paymentMethods.join(', ')}.`,
+  },
+];
+---
+
+<JourneyPage
+  metaTitle="Edinburgh Airport to St Andrews transfer"
+  description={`Pre-booked transfers between Edinburgh Airport and St Andrews for a fixed £${fare}. Flight tracking, meet-and-greet and room for golf clubs.`}
+  eyebrow="Airport transfer"
+  title="Edinburgh Airport to St Andrews"
+  lead={`A pre-booked transfer between Edinburgh Airport and St Andrews for a fixed £${fare}. We track your flight, and there's room for golf clubs and luggage.`}
+  image={airportImage}
+  destination="Edinburgh Airport"
+  fare={fare}
+  journeyTime={journeyTime}
+  included={airportIncluded}
+  faqs={faqs}
+>
+  <h2>Straight from arrivals to St Andrews</h2>
+  <p>
+    Edinburgh Airport is the main airport for St Andrews, and this is the transfer we're asked for most. We take you
+    straight to your hotel, house or halls, or collect you in St Andrews and get you to your flight.
+  </p>
+  <p>
+    The journey takes about 1 hour 15 minutes to 1 hour 30 minutes. Because we track your flight, a delay doesn't
+    leave you stranded, and with meet-and-greet your driver waits in arrivals with a name board.
+  </p>
+  <h2>Golfers and groups</h2>
+  <p>
+    Our 8-seat Renault Trafics take a four-ball and their clubs, and we have a luggage trailer when there's more to
+    carry.
+  </p>
+</JourneyPage>

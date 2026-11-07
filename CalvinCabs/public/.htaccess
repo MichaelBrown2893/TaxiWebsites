@@ -1,0 +1,18 @@
+RewriteEngine On
+
+RewriteCond %{HTTP_HOST} ^www\.calvincab\.co\.uk$ [NC]
+RewriteRule ^(.*)$ https://calvincab.co.uk/$1 [R=301,L]
+
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://calvincab.co.uk/$1 [R=301,L]
+
+# Old WordPress URLs
+RewriteRule ^services/?$ / [R=301,L]
+RewriteRule ^services/taxi-service/?$ / [R=301,L]
+RewriteRule ^services/golfer-transfers/?$ /golf-course-taxi/ [R=301,L]
+RewriteRule ^services/student-shuttle/?$ /student-shuttle/ [R=301,L]
+RewriteRule ^services/tours/?$ /tours/ [R=301,L]
+RewriteRule ^services/airport-transfers/?$ https://www.standrewsairporttransfer.co.uk/ [R=301,L]
+RewriteRule ^book-now/?$ /book/ [R=301,L]
+
+ErrorDocument 404 /404.html

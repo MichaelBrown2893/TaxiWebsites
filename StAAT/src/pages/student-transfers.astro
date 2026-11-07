@@ -1,0 +1,54 @@
+---
+import { GraduationCap, Users } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import FareTable from '../components/FareTable.astro';
+import Cta from '../components/Cta.astro';
+import studentsImage from '../assets/photos/students.jpg';
+import { airportFares } from '../data/business';
+---
+
+<Layout
+  title="Student airport transfers, St Andrews"
+  description="Airport transfers for University of St Andrews students, to and from Edinburgh (£165) and Glasgow (£210). Room for luggage, share with friends."
+>
+  <PageHero
+    eyebrow="Students"
+    title="Student airport transfers"
+    lead="Arriving for term or flying home, we get University of St Andrews students and their luggage between the airport and St Andrews."
+    image={studentsImage}
+  >
+    <Cta onDark />
+  </PageHero>
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <div class="prose">
+        <span class="icon-badge"><GraduationCap size={22} /></span>
+        <h2>Book early for term dates</h2>
+        <p>
+          We're busiest when the university opens and closes, so book ahead if you know your dates. We look after new
+          students arriving in St Andrews, luggage and all.
+        </p>
+        <span class="icon-badge"><Users size={22} /></span>
+        <h2>Share with friends</h2>
+        <p>Flying on the same day? Up to 8 of you can share one of our 8-seat vehicles for the same fixed fare.</p>
+      </div>
+      <div>
+        <h2>Airport fares</h2>
+        <FareTable fares={airportFares} caption="Airport fares from St Andrews" />
+        <p class="note fares-note">Fixed fares, confirmed when you book.</p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .prose .icon-badge:not(:first-child) {
+    margin-top: 1.5rem;
+  }
+
+  .fares-note {
+    margin-top: 0.9rem;
+  }
+</style>

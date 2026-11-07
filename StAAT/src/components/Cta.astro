@@ -1,0 +1,19 @@
+---
+import { ArrowRight, Phone } from '@lucide/astro';
+import { business } from '../data/business';
+
+interface Props {
+  onDark?: boolean;
+  bookHref?: string;
+}
+
+const { onDark = false, bookHref = '/book/' } = Astro.props;
+---
+
+<div class="actions">
+  <a class="btn btn-primary btn-lg" href={bookHref}>Book online <ArrowRight size={18} /></a>
+  <a class:list={['btn btn-lg', onDark ? 'btn-ghost-light' : 'btn-ghost']} href={business.phone.href}>
+    <Phone size={18} />
+    {business.phone.display}
+  </a>
+</div>

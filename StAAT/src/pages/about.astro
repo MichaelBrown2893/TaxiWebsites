@@ -1,0 +1,50 @@
+---
+import { ShieldCheck } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import vans from '../assets/vans.jpg';
+import { business, driverChecks } from '../data/business';
+---
+
+<Layout
+  title="About us"
+  description="St Andrews Airport Transfer handles airports, golf and longer journeys from St Andrews. Same company as Calvin Cab, which looks after local runs."
+>
+  <PageHero
+    eyebrow="About"
+    title="About St Andrews Airport Transfer"
+    lead="We look after the distance: airports, golf trips and longer journeys to and from St Andrews."
+    image={vans}
+  />
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <div class="prose">
+        <h2>One company, two names</h2>
+        <p>
+          We're the same company as <a href={business.sister.url}>{business.sister.name}</a>. St Andrews Airport
+          Transfer started as a transfer company and takes care of the distance needs, like the airport to your hotel.
+          {business.sister.name} takes care of local needs, like your hotel to the golf course. Same drivers, same
+          vehicles.
+        </p>
+        <h2>What we're proud of</h2>
+        <p>Punctuality and friendliness.</p>
+        <h2>Contract work</h2>
+        <p>
+          We work on contract and account for hotels, tour operators, businesses and schools.{' '}
+          <a href="/contracts/">Find out more about contracts</a>.
+        </p>
+        <Cta />
+      </div>
+      <div class="card">
+        <span class="icon-badge"><ShieldCheck size={22} /></span>
+        <h3>Checks and standards</h3>
+        <ul class="checklist">
+          {driverChecks.map((check) => <li>{check}</li>)}
+          <li>Fife Council schools compliant</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

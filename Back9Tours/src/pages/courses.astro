@@ -1,0 +1,186 @@
+---
+import { Clock, Flag, Map, Route } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import EtoFrame from '../components/EtoFrame.astro';
+import Cta from '../components/Cta.astro';
+import coursesImage from '../assets/photos/courses.jpg';
+import { courseFares, fareFor, paymentMethods, perMileRate, standrewsCourses } from '../data/business';
+
+const kingsbarns = fareFor(courseFares, 'Kingsbarns');
+
+const dayTrips = [
+  {
+    name: 'Carnoustie',
+    fare: fareFor(courseFares, 'Carnoustie'),
+    time: 'Under an hour',
+    text: 'Carnoustie Golf Links, in Angus, has hosted The Open many times.',
+  },
+  {
+    name: 'Gleneagles',
+    fare: fareFor(courseFares, 'Gleneagles'),
+    time: 'About an hour',
+    text: 'Gleneagles, in Perthshire, hosted the 2014 Ryder Cup.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Is there room for golf clubs?',
+    answer:
+      'Yes. Tell us how many golfers and bags when you book. Our 8-seat Renault Trafics take a four-ball and their clubs, and we have a luggage trailer for bigger groups.',
+  },
+  {
+    question: 'Can you collect us after our round?',
+    answer: 'Yes. Book your return pickup for when you expect to finish.',
+  },
+  {
+    question: 'Do you go to courses beyond Carnoustie and Gleneagles?',
+    answer: `Yes. We cover the main golfing areas in Scotland as part of a St Andrews trip, at around £${perMileRate} a mile, with a fixed price before you book.`,
+  },
+  {
+    question: 'How do I pay?',
+    answer: `${paymentMethods.join(', ')}.`,
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
+---
+
+<Layout
+  title="Golf courses we drive to"
+  description={`Golf transfers from St Andrews to the Old Course, Kingsbarns (£${kingsbarns}), Carnoustie (£80), Gleneagles (£150) and courses across Scotland.`}
+  schema={[faqSchema]}
+>
+  <PageHero
+    eyebrow="Courses"
+    title="Golf courses we drive to"
+    lead="The St Andrews courses on your doorstep, famous days out, and courses right across Scotland."
+    image={coursesImage}
+  >
+    <Cta onDark bookHref="#book" />
+  </PageHero>
+
+  <section id="st-andrews" class="section anchor">
+    <div class="container grid grid-2">
+      <div>
+        <span class="icon-badge"><Flag size={22} /></span>
+        <h2>In St Andrews</h2>
+        <p class="lead">From your hotel to the first tee and back again.</p>
+        <ul class="checklist">
+          {standrewsCourses.map((course) => <li>{course}</li>)}
+        </ul>
+        <p class="note course-note">Kingsbarns is a fixed £{kingsbarns} from St Andrews.</p>
+      </div>
+      <div class="card">
+        <span class="icon-badge"><Map size={22} /></span>
+        <h3>Further afield</h3>
+        <p>
+          We cover the main golfing areas in Scotland as part of a St Andrews trip. As a guide, longer journeys cost around
+          £{perMileRate} a mile, and you'll see a fixed price before you book.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="day-trips" class="section section-alt anchor">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Day trips</p>
+        <h2>Famous courses, an hour away</h2>
+      </div>
+      <div class="grid grid-2">
+        {
+          dayTrips.map((trip) => (
+            <div class="card trip">
+              <span class="icon-badge">
+                <Route size={22} />
+              </span>
+              <h3>St Andrews to {trip.name}</h3>
+              <p>{trip.text}</p>
+              <dl class="trip-facts">
+                <div>
+                  <dt>Fixed fare</dt>
+                  <dd>£{trip.fare}</dd>
+                </div>
+                <div>
+                  <dt>
+                    <Clock size={14} /> Journey
+                  </dt>
+                  <dd>{trip.time}</dd>
+                </div>
+              </dl>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="section anchor">
+    <div class="container grid grid-2">
+      <div class="faq">
+        <h2>Questions</h2>
+        {
+          faqs.map((faq) => (
+            <details>
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+      <div>
+        <h2>Book your golf transfer</h2>
+        <EtoFrame />
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .anchor {
+    scroll-margin-top: 4rem;
+  }
+
+  .course-note {
+    margin-top: 1rem;
+  }
+
+  .trip p {
+    color: var(--muted);
+  }
+
+  .trip-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    margin: 1.25rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .trip-facts dt {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .trip-facts dd {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--brand-deep);
+  }
+</style>

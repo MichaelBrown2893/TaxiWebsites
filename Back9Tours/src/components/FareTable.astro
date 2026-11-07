@@ -1,0 +1,33 @@
+---
+import type { Fare } from '../data/business';
+
+interface Props {
+  fares: Fare[];
+  caption: string;
+}
+
+const { fares, caption } = Astro.props;
+const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
+---
+
+<div class="table-card">
+  <table class="fare-table">
+    <caption class="visually-hidden">{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">From St Andrews to</th>
+        <th scope="col">Fixed fare</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        fares.map((fare) => (
+          <tr>
+            <td>{fare.destination}</td>
+            <td>{gbp.format(fare.price)}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

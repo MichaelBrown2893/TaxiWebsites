@@ -1,0 +1,40 @@
+---
+import { Route, Tag } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import toursImage from '../assets/photos/tours.jpg';
+import { business, perMileRate } from '../data/business';
+---
+
+<Layout
+  title="Tours and day trips from St Andrews"
+  description="Private tours and day trips from St Andrews for up to 8 people. Ask for a price before you travel. Call 01334 767676."
+>
+  <PageHero
+    eyebrow="Tours"
+    title="Tours and day trips from St Andrews"
+    lead="Private trips for up to 8 people, in a 4-seat MG5 or an 8-seat Renault Trafic. Tell us where you'd like to go."
+    image={toursImage}
+  >
+    <Cta onDark />
+  </PageHero>
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <div class="card">
+        <span class="icon-badge"><Tag size={22} /></span>
+        <h3>How pricing works</h3>
+        <p>We'll give you a price before you travel. As a guide, longer journeys cost around £{perMileRate} a mile.</p>
+      </div>
+      <div class="card">
+        <span class="icon-badge"><Route size={22} /></span>
+        <h3>Golf trips further afield</h3>
+        <p>
+          Planning a golf trip to courses beyond St Andrews? That's handled by our sister company,{' '}
+          <a href={business.sister.url}>{business.sister.name}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

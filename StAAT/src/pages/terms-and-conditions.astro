@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { business } from '../data/business';
+---
+
+<Layout title="Terms and conditions" description="St Andrews Airport Transfer booking terms and conditions." noindex>
+  <PageHero eyebrow="Legal" title="Terms and conditions" />
+
+  <section class="section">
+    <div class="container prose">
+      <p>
+        Our booking terms are being updated. If you have a question about a booking, call
+        <a href={business.phone.href}>{business.phone.display}</a>.
+      </p>
+    </div>
+  </section>
+</Layout>

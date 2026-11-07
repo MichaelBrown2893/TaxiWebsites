@@ -1,0 +1,352 @@
+---
+import { Image } from 'astro:assets';
+import {
+  ArrowRight,
+  CalendarCheck,
+  CalendarDays,
+  Flag,
+  Luggage,
+  MapPin,
+  PlaneLanding,
+  Route,
+  ShieldCheck,
+  Tag,
+  Users,
+} from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import EtoFrame from '../components/EtoFrame.astro';
+import FareTable from '../components/FareTable.astro';
+import Cta from '../components/Cta.astro';
+import heroImage from '../assets/photos/hero.jpg';
+import vans from '../assets/vans.jpg';
+import { business, courseFares, fareFor, perMileRate } from '../data/business';
+
+const trust = [
+  { icon: Luggage, label: 'Room for your clubs' },
+  { icon: Tag, label: 'Fixed fares' },
+  { icon: ShieldCheck, label: 'Fife Council licensed' },
+];
+
+const steps = [
+  { icon: MapPin, title: "Tell us where you're playing", text: 'Pickup, course, date and tee time.' },
+  { icon: Tag, title: 'Get a fixed price', text: 'You see the fare before you book.' },
+  { icon: CalendarCheck, title: 'Confirm', text: "You're sent a confirmation, with updates if anything changes." },
+];
+
+const services = [
+  {
+    icon: Flag,
+    title: 'Course transfers',
+    text: `From your hotel to the first tee in St Andrews, including Kingsbarns for a fixed £${fareFor(courseFares, 'Kingsbarns')}.`,
+    href: '/courses/#st-andrews',
+    link: 'Courses in St Andrews',
+  },
+  {
+    icon: Route,
+    title: 'Days out',
+    text: `Carnoustie for £${fareFor(courseFares, 'Carnoustie')} and Gleneagles for £${fareFor(courseFares, 'Gleneagles')}, with your clubs in the back.`,
+    href: '/courses/#day-trips',
+    link: 'Day trips',
+  },
+  {
+    icon: CalendarDays,
+    title: 'Golf trips',
+    text: 'Transport for your whole trip: the airport pickup, every round, and the journey home.',
+    href: '/golf-trips/',
+    link: 'Plan your trip',
+  },
+];
+
+const reasons = [
+  { icon: Users, title: '8-seat Renault Trafics', text: 'A four-ball and their clubs in one vehicle.' },
+  { icon: Luggage, title: 'Luggage trailer', text: 'Extra space for clubs and luggage when the group needs it.' },
+  { icon: PlaneLanding, title: 'Flight tracking', text: 'For airport pickups, so your driver knows when you land.' },
+  { icon: ShieldCheck, title: 'Licensed and checked', text: 'Fife Council licensed, PVG checked drivers.' },
+];
+---
+
+<Layout
+  title="Back9Tours | Golf transfers and golf trip transport, St Andrews"
+  description="Golf transport from St Andrews: transfers to the first tee, days out to Carnoustie (£80) and Gleneagles (£150), and transport for your whole golf trip."
+>
+  <PageHero
+    home
+    eyebrow="Golf transport · St Andrews"
+    title="Your golf trip, we'll do the driving"
+    lead="Transfers to the first tee, days out to Carnoustie and Gleneagles, and transport for your whole golf trip, with room for every set of clubs."
+    image={heroImage}
+  >
+    <Cta onDark bookHref="#book" />
+    <ul class="hero-trust">
+      {
+        trust.map((item) => {
+          const Icon = item.icon;
+          return (
+            <li>
+              <Icon size={20} />
+              {item.label}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </PageHero>
+
+  <section id="book" class="section section-dark booking">
+    <div class="container booking-grid">
+      <div>
+        <p class="eyebrow">Book online</p>
+        <h2>Get a fixed price for your round</h2>
+        <ol class="steps">
+          {
+            steps.map((step) => {
+              const Icon = step.icon;
+              return (
+                <li>
+                  <span class="icon-badge">
+                    <Icon size={22} />
+                  </span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </div>
+                </li>
+              );
+            })
+          }
+        </ol>
+        <p class="booking-note">
+          Planning several days of golf? <a href="/golf-trips/">Get a quote for your whole trip</a>.
+        </p>
+      </div>
+      <EtoFrame />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">What we do</p>
+        <h2>Golf transport, start to finish</h2>
+      </div>
+      <div class="grid grid-3">
+        {
+          services.map((service) => {
+            const Icon = service.icon;
+            return (
+              <a class="card service-card" href={service.href}>
+                <span class="icon-badge">
+                  <Icon size={22} />
+                </span>
+                <h3>{service.title}</h3>
+                <p>{service.text}</p>
+                <span class="card-link">
+                  {service.link} <ArrowRight size={16} />
+                </span>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container grid grid-2">
+      <div>
+        <p class="eyebrow">Fares</p>
+        <h2>Fixed fares to the course</h2>
+        <p class="lead">No surprises. Your price is confirmed when you book.</p>
+        <FareTable fares={courseFares} caption="Golf transfer fares from St Andrews" />
+        <p class="note fares-note">
+          Other journeys are around £{perMileRate} a mile.{' '}
+          <a href="/golf-trips/">Airport pickups and whole-trip quotes</a>.
+        </p>
+      </div>
+      <div class="callout">
+        <h3>Flying in, or just need a taxi?</h3>
+        <p>We're part of the same family business as:</p>
+        <ul class="family">
+          <li>
+            <a href={business.family.airport.url}>{business.family.airport.name}</a>
+            <span>Airport transfers to and from St Andrews</span>
+          </li>
+          <li>
+            <a href={business.family.local.url}>{business.family.local.name}</a>
+            <span>Local taxis around St Andrews</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Groups and clubs</p>
+        <h2>Built for golfers</h2>
+        <p>Punctuality and friendliness are what we're proud of.</p>
+      </div>
+      <div class="grid grid-2 why">
+        <figure class="vehicles">
+          <Image
+            src={vans}
+            alt="Two silver Renault Trafic minibuses with Back9Tours luggage trailers"
+            widths={[480, 800, 1200]}
+            sizes="(max-width: 56rem) 100vw, 36rem"
+          />
+          <figcaption>
+            Our Renault Trafics with their luggage trailers. <a href="/fleet/">See the fleet</a>.
+          </figcaption>
+        </figure>
+        <div class="feature-grid">
+          {
+            reasons.map((reason) => {
+              const Icon = reason.icon;
+              return (
+                <div class="feature">
+                  <span class="icon-badge">
+                    <Icon size={22} />
+                  </span>
+                  <h3>{reason.title}</h3>
+                  <p>{reason.text}</p>
+                </div>
+              );
+            })
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <h2>Ready for your round?</h2>
+      <div class="actions">
+        <a class="btn btn-dark btn-lg" href="#book">Book online</a>
+        <a class="btn btn-ghost btn-lg" href={business.phone.href}>Call {business.phone.display}</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .booking {
+    scroll-margin-top: 4rem;
+  }
+
+  .booking-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    align-items: start;
+    gap: clamp(2rem, 1.5rem + 3vw, 4rem);
+  }
+
+  .steps {
+    display: grid;
+    gap: 1.25rem;
+    margin: 2rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .steps li {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .steps h3 {
+    margin: 0.1rem 0 0.2rem;
+  }
+
+  .steps p {
+    margin: 0;
+  }
+
+  .booking-note {
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+    transition:
+      box-shadow 0.2s,
+      transform 0.2s;
+  }
+
+  .service-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+  }
+
+  .service-card p {
+    flex: 1;
+    color: var(--muted);
+  }
+
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 700;
+    color: var(--brand);
+  }
+
+  .fares-note {
+    margin-top: 0.9rem;
+  }
+
+  .family {
+    display: grid;
+    gap: 1rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .family li {
+    display: grid;
+    gap: 0.15rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  }
+
+  .family li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .family a {
+    font-weight: 700;
+  }
+
+  .family span {
+    color: var(--on-dark-muted);
+  }
+
+  .why {
+    align-items: center;
+  }
+
+  .vehicles {
+    margin: 0;
+  }
+
+  .vehicles img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .vehicles figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.925rem;
+    color: var(--muted);
+  }
+</style>

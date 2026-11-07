@@ -1,0 +1,49 @@
+---
+import { ShieldCheck } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import vans from '../assets/vans.jpg';
+import { business, driverChecks } from '../data/business';
+---
+
+<Layout
+  title="About us"
+  description="Calvin Cab started as a St Andrews street car. Same company as St Andrews Airport Transfer: we handle local journeys, they handle the distance."
+>
+  <PageHero
+    eyebrow="About"
+    title="About Calvin Cab"
+    lead="Calvin Cab started as a St Andrews street car. Today we look after local journeys: hotel to golf course, around town and to the station."
+    image={vans}
+  />
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <div class="prose">
+        <h2>One company, two names</h2>
+        <p>
+          We're the same company as <a href={business.sister.url}>{business.sister.name}</a>. Calvin Cab takes care
+          of local needs, and {business.sister.name} takes care of the distance: airports and longer trips. Same
+          drivers, same vehicles.
+        </p>
+        <h2>What we're proud of</h2>
+        <p>Punctuality and friendliness.</p>
+        <h2>Contract work</h2>
+        <p>
+          We work on contract and account for businesses, hotels and schools. If you need regular transport, call us to
+          talk it through.
+        </p>
+        <Cta />
+      </div>
+      <div class="card">
+        <span class="icon-badge"><ShieldCheck size={22} /></span>
+        <h3>Checks and standards</h3>
+        <ul class="checklist">
+          {driverChecks.map((check) => <li>{check}</li>)}
+          <li>Fife Council schools compliant</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

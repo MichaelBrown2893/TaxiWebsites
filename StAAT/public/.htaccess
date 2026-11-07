@@ -1,0 +1,16 @@
+RewriteEngine On
+
+RewriteCond %{HTTP_HOST} ^standrewsairporttransfer\.co\.uk$ [NC]
+RewriteRule ^(.*)$ https://www.standrewsairporttransfer.co.uk/$1 [R=301,L]
+
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://www.standrewsairporttransfer.co.uk/$1 [R=301,L]
+
+# Old WordPress URLs
+RewriteRule ^st-andrews-to-edinburgh-airport/?$ /edinburgh-airport-to-st-andrews/ [R=301,L]
+RewriteRule ^fleet/8-seater-van/?$ /fleet/ [R=301,L]
+RewriteRule ^(bookings|online-bookings-system-for-transfers)/?$ /book/ [R=301,L]
+RewriteRule ^sample-page/?$ / [R=301,L]
+RewriteRule ^(seamless-scottish-airport-transfers|seamless-scottish-airport-transfers-2|seamless-airport-connections|reliable-scottish-airport-transfers)/?$ /blog/ [R=301,L]
+
+ErrorDocument 404 /404.html

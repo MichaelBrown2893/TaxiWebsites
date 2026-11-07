@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.back9tours.co.uk/sitemap-index.xml

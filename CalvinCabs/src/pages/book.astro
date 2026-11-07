@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import EtoFrame from '../components/EtoFrame.astro';
+import { business } from '../data/business';
+---
+
+<Layout
+  title="Book a taxi"
+  description="Book a Calvin Cab online for local journeys in St Andrews. Fixed fares, available any time."
+>
+  <PageHero
+    eyebrow="Book online"
+    title="Book a Calvin Cab"
+    lead="Local journeys in St Andrews and north-east Fife. You'll see a fixed price before you confirm."
+  />
+
+  <section class="section section-alt">
+    <div class="container book">
+      <EtoFrame page="booking" height={900} />
+      <p class="note book-note">
+        Going to an airport? Book with our sister company,{' '}
+        <a href={business.sister.url}>{business.sister.name}</a>.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .book {
+    max-width: 56rem;
+  }
+
+  .book-note {
+    margin-top: 1.25rem;
+    text-align: center;
+  }
+</style>

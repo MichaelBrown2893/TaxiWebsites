@@ -1,0 +1,9 @@
+RewriteEngine On
+
+RewriteCond %{HTTP_HOST} ^back9tours\.co\.uk$ [NC]
+RewriteRule ^(.*)$ https://www.back9tours.co.uk/$1 [R=301,L]
+
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://www.back9tours.co.uk/$1 [R=301,L]
+
+ErrorDocument 404 /404.html

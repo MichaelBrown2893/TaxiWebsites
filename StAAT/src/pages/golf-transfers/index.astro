@@ -1,0 +1,160 @@
+---
+import { ArrowRight, Flag, Luggage, Map } from '@lucide/astro';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import EtoFrame from '../../components/EtoFrame.astro';
+import Cta from '../../components/Cta.astro';
+import golfImage from '../../assets/photos/golf.jpg';
+import { business, golfFares, perMileRate } from '../../data/business';
+
+const faqs = [
+  {
+    question: 'Is there room for golf clubs?',
+    answer:
+      'Yes. Tell us how many bags when you book. Our 8-seat Renault Trafics take groups with full sets of clubs, and we have a luggage trailer when you need more space.',
+  },
+  {
+    question: 'Which courses do you go to?',
+    answer: `Carnoustie and Gleneagles at fixed fares, and the main golfing areas in Scotland as part of a St Andrews trip, at around £${perMileRate} a mile.`,
+  },
+  {
+    question: 'What about the Old Course and courses in St Andrews?',
+    answer: `Local runs from your hotel to courses in and around St Andrews are handled by our sister company, ${business.sister.name}.`,
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
+---
+
+<Layout
+  title="Golf transfers from St Andrews"
+  description="Golf transfers from St Andrews to Carnoustie (£80), Gleneagles (£150) and courses across Scotland. Room for clubs, groups of up to 8."
+  schema={[faqSchema]}
+>
+  <PageHero
+    eyebrow="Golf transfers"
+    title="Golf transfers from St Andrews"
+    lead="Carnoustie, Gleneagles and Scotland's great courses, with room for your clubs. Fixed fares, booked ahead."
+    image={golfImage}
+  >
+    <Cta onDark bookHref="#book" />
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Fixed fares</p>
+        <h2>Popular golf transfers</h2>
+      </div>
+      <div class="grid grid-3">
+        {
+          golfFares.map((fare) => (
+            <a class="card route-card" href={fare.href}>
+              <span class="icon-badge">
+                <Flag size={22} />
+              </span>
+              <h3>St Andrews to {fare.destination}</h3>
+              <p class="route-price">£{fare.price}</p>
+              <span class="route-link">
+                Details <ArrowRight size={16} />
+              </span>
+            </a>
+          ))
+        }
+        <div class="card">
+          <span class="icon-badge"><Map size={22} /></span>
+          <h3>Further afield</h3>
+          <p>
+            We cover the main golfing areas in Scotland as part of a St Andrews trip. As a guide, around £{perMileRate} a
+            mile.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container grid grid-2">
+      <div class="card">
+        <span class="icon-badge"><Luggage size={22} /></span>
+        <h3>Groups and clubs</h3>
+        <p>
+          Travelling as a four-ball or a bigger group? Our 8-seat Renault Trafics take golfers and their clubs, with a
+          luggage trailer when you need the extra space.
+        </p>
+      </div>
+      <div class="callout">
+        <h3>Playing in St Andrews?</h3>
+        <p>
+          Hotel to the Old Course, Kingsbarns and the other St Andrews courses is handled by our sister company,{' '}
+          <a href={business.sister.golfUrl}>{business.sister.name}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="section golf-book">
+    <div class="container grid grid-2">
+      <div class="faq">
+        <h2>Questions</h2>
+        {
+          faqs.map((faq) => (
+            <details>
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+      <div>
+        <h2>Book your golf transfer</h2>
+        <EtoFrame />
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .route-card {
+    display: flex;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+    transition:
+      box-shadow 0.2s,
+      transform 0.2s;
+  }
+
+  .route-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+  }
+
+  .route-price {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--brand-deep);
+  }
+
+  .route-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    font-weight: 700;
+    color: var(--brand);
+  }
+
+  .golf-book {
+    scroll-margin-top: 4rem;
+  }
+</style>

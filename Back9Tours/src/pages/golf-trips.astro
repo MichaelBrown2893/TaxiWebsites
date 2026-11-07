@@ -1,0 +1,155 @@
+---
+import { CalendarDays, Info, Mail, MessageSquare, Phone, Route } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import tripsImage from '../assets/photos/trips.jpg';
+import { airportFares, business, fareFor, meetAndGreetPrice } from '../data/business';
+
+const edinburgh = fareFor(airportFares, 'Edinburgh Airport');
+const glasgow = fareFor(airportFares, 'Glasgow Airport');
+
+const steps = [
+  {
+    icon: MessageSquare,
+    title: 'Tell us your plans',
+    text: "Your dates, flights, where you're staying, and which courses you're playing when.",
+  },
+  {
+    icon: CalendarDays,
+    title: 'We plan the driving',
+    text: 'We work out every pickup around your tee times and give you a price for the whole trip.',
+  },
+  {
+    icon: Route,
+    title: 'Enjoy the golf',
+    text: 'From the airport to the last round and back again, we do the driving.',
+  },
+];
+
+const included = [
+  `Airport collection from Edinburgh (£${edinburgh}) or Glasgow (£${glasgow})`,
+  `Flight tracking, plus meet-and-greet with a name board for £${meetAndGreetPrice}`,
+  'Every course run, in St Andrews and beyond',
+  'Room for clubs, with a luggage trailer for bigger groups',
+  'The journey back to the airport',
+];
+---
+
+<Layout
+  title="Golf trip transport"
+  description="Transport for your whole golf trip from St Andrews: airport pickup, every course run and the journey home, planned around your tee times."
+>
+  <PageHero
+    eyebrow="Golf trips"
+    title="Transport for your whole golf trip"
+    lead="Arrive, play and get home without thinking about the driving. We look after your group from the airport to the last round."
+    image={tripsImage}
+  >
+    <div class="actions">
+      <a class="btn btn-primary btn-lg" href={business.phone.href}><Phone size={18} /> Call for a quote</a>
+      <a class="btn btn-ghost-light btn-lg" href={`mailto:${business.email}?subject=Golf%20trip%20transport`}>
+        <Mail size={18} /> Email us
+      </a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>One call, the whole trip sorted</h2>
+      </div>
+      <ol class="grid grid-3 steps">
+        {
+          steps.map((step, index) => {
+            const Icon = step.icon;
+            return (
+              <li class="card">
+                <span class="step-number">{index + 1}</span>
+                <span class="icon-badge">
+                  <Icon size={22} />
+                </span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            );
+          })
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container grid grid-2">
+      <div>
+        <h2>What we look after</h2>
+        <ul class="checklist">
+          {included.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon-badge"><Info size={22} /></span>
+        <h3>We do the driving</h3>
+        <p>
+          Back9Tours looks after your transport. Tee times and accommodation are booked by you or your tour organiser,
+          and we plan the driving around them.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container quote">
+      <div>
+        <h2>Get a quote for your trip</h2>
+        <p>Call or email with your dates and courses. For a single transfer, you can book online straight away.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary btn-lg" href={business.phone.href}>Call {business.phone.display}</a>
+        <a class="btn btn-ghost-light btn-lg" href="/book/">Book a single transfer</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .steps li {
+    position: relative;
+  }
+
+  .steps p {
+    color: var(--muted);
+  }
+
+  .step-number {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.5rem;
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--line);
+  }
+
+  .quote {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+  }
+
+  .quote > div:first-child {
+    max-width: 36rem;
+  }
+
+  .quote .actions {
+    margin-top: 0;
+  }
+</style>
