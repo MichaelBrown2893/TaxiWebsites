@@ -237,6 +237,8 @@ test('the menu never runs into the logo', async ({ page, isMobile }) => {
   for (const width of [1153, 1280, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
+    // Measure with the site's own font, not the wider fallback shown while it loads (Linux CI is slower to load it).
+    await page.evaluate(() => document.fonts.ready);
     const gap = await page.evaluate(
       () =>
         document.querySelector('.nav-list a')!.getBoundingClientRect().left -
