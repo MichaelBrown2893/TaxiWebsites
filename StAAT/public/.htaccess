@@ -46,10 +46,13 @@ ErrorDocument 404 /404.html
   ExpiresByType image/avif "access plus 1 month"
 </IfModule>
 
-# one.com's cache (Varnish) keeps pages as long as the X-VC-TTL header says, in seconds. Its WordPress plugin set
-# one month, which kept the old site showing for hours after the switch. Ten minutes means price changes from the
-# owner's Sheet show up quickly; the content-hashed files in /assets/ can stay a day.
+# one.com's cache (Varnish) keeps pages as long as the X-VC-TTL header says, in seconds, but only alongside
+# X-VC-Enabled: true; one.com's WordPress cache plugin always sent the two together. Without it, our 10-minute limit
+# was ignored (the home page was seen 26 minutes old). The plugin set one month, which kept the old site showing for
+# hours after the switch. Ten minutes means price changes from the owner's Sheet show up quickly; the content-hashed
+# files in /assets/ can stay a day.
 <IfModule mod_headers.c>
+  Header always set X-VC-Enabled "true"
   <If "%{REQUEST_URI} =~ m#^/assets/#">
     Header always set X-VC-TTL "86400"
   </If>
