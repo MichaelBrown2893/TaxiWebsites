@@ -27,9 +27,6 @@ export type Fare = { destination: string; price: number; href?: string };
 
 // Confirmed by the owner (Dec 2026): fares are per journey (each way, not return), cover the whole vehicle, and cost
 // the same whether the MG5 or a Renault Trafic is sent. The only extra is meet-and-greet.
-// The student page splits fares per person because one fare covers the whole vehicle, up to 8 passengers.
-// If the 8-seater ever costs more, set this to false: the split disappears.
-export const fareCoversWholeVehicle = true;
 
 export const airportFares: Fare[] = [
   { destination: 'Edinburgh Airport', price: 165, href: '/edinburgh-airport-to-st-andrews/' },
@@ -49,10 +46,6 @@ export const localFaresViaSister: Fare[] = [
 
 export const meetAndGreetPrice = 20;
 
-/** Each person's share when a fixed fare is split equally, to the penny. */
-export function farePerPerson(price: number, people: number): number {
-  return Math.round((price / people) * 100) / 100;
-}
 export const perMileRate = 3;
 
 export function fareFor(fares: Fare[], destination: string): number {

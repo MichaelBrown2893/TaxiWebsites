@@ -1,23 +1,17 @@
 ---
-import { GraduationCap, Plane, Users } from '@lucide/astro';
+import { GraduationCap, Plane } from '@lucide/astro';
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import FareTable from '../components/FareTable.astro';
 import Cta from '../components/Cta.astro';
 import CallPrompt from '../components/CallPrompt.astro';
 import studentsImage from '../assets/photos/students.jpg';
-import { airportFares, fareCoversWholeVehicle, farePerPerson, fareFor, fleet } from '../data/business';
-
-const groupSize = Math.max(...fleet.map((vehicle) => vehicle.passengers));
-const edinburghEach = farePerPerson(fareFor(airportFares, 'Edinburgh Airport'), groupSize);
-
-const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
-const gbpPence = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
+import { airportFares } from '../data/business';
 ---
 
 <Layout
   title="Student airport transfers, St Andrews"
-  description="Airport transfers for University of St Andrews students, to and from Edinburgh (£165) and Glasgow (£210). Room for luggage, share with friends."
+  description="Airport transfers for University of St Andrews students, to and from Edinburgh (£165) and Glasgow (£210). Room for all your luggage, booked ahead for term dates."
 >
   <PageHero
     eyebrow="Students"
@@ -38,54 +32,13 @@ const gbpPence = new Intl.NumberFormat('en-GB', { style: 'currency', currency: '
           We're busiest when the university opens and closes, so book ahead if you know your dates. Whether it's your
           first term or your last, we get you and your luggage between the airport and St Andrews, both ways.
         </p>
-        <span class="icon-badge"><Users size={22} /></span>
-        <h2>Share with friends</h2>
-        {
-          fareCoversWholeVehicle ? (
-            <p>
-              Flying on the same day? Up to {groupSize} of you can share one of our {groupSize}-seat vehicles for the
-              same fixed fare. Split {groupSize} ways, Edinburgh Airport comes to just{' '}
-              <strong>{gbpPence.format(edinburghEach)} each</strong>.
-            </p>
-          ) : (
-            <p>Flying on the same day? Travel together with up to {groupSize} of you in one of our vehicles.</p>
-          )
-        }
       </div>
       <div class="prose">
         <span class="icon-badge"><Plane size={22} /></span>
         <h2>Airport fares</h2>
-        {
-          fareCoversWholeVehicle ? (
-            <div class="table-card">
-              <table class="fare-table split-table">
-                <caption class="visually-hidden">
-                  Airport fares to or from St Andrews, and each person's share when friends split the fare
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Between St Andrews and</th>
-                    <th scope="col">Fare each way</th>
-                    <th scope="col">Each, if {groupSize} share</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {airportFares.map((fare) => (
-                    <tr>
-                      <td>{fare.destination}</td>
-                      <td>{gbp.format(fare.price)}</td>
-                      <td>{gbpPence.format(farePerPerson(fare.price, groupSize))}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <FareTable fares={airportFares} caption="Airport fares, to or from St Andrews" />
-          )
-        }
+        <FareTable fares={airportFares} caption="Airport fares, to or from St Andrews" />
         <p class="note fares-note">
-          Fixed fares each way, for the whole vehicle, confirmed when you book.{fareCoversWholeVehicle && ' Each share is the fare split equally.'}
+          Fixed fares each way, for the whole vehicle, confirmed when you book.
         </p>
         <CallPrompt
           title="Flying from somewhere else?"
@@ -103,30 +56,5 @@ const gbpPence = new Intl.NumberFormat('en-GB', { style: 'currency', currency: '
 
   .fares-note {
     margin-top: 0.9rem;
-  }
-
-  .split-table th:not(:first-child),
-  .split-table td:not(:first-child) {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .split-table td:not(:first-child) {
-    font-weight: 800;
-    color: var(--brand-deep);
-  }
-
-  .split-table td:nth-child(2) {
-    font-weight: 600;
-    color: var(--muted);
-  }
-
-  /* Three columns need tighter cells to fit the smallest phones. */
-  @media (max-width: 24rem) {
-    .split-table th,
-    .split-table td {
-      padding: 0.75rem 0.55rem;
-      font-size: 0.9rem;
-    }
   }
 </style>
