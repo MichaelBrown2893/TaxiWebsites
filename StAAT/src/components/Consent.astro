@@ -1,0 +1,203 @@
+---
+// Cookie banner and Google Analytics 4. Nothing is sent to Google until the visitor presses Accept (UK GDPR/PECR):
+// Google's script isn't even loaded before then. The choice is kept in localStorage for 12 months, then asked again.
+// "Cookie settings" in the footer reopens the banner; withdrawing consent deletes the _ga cookies.
+// Google's script only loads on the live address, so staging and local tests never send data.
+// Without JavaScript there is no banner and no analytics.
+import { business } from '../data/business';
+
+const gaId = business.ga4Id;
+const liveHost = new URL(business.url).hostname;
+---
+
+{
+  gaId && (
+    <>
+      <section class="consent" id="consent" aria-labelledby="consent-title" hidden>
+        <div class="consent-inner">
+          <p class="consent-title" id="consent-title">Can we count your visit?</p>
+          <p class="consent-text">
+            With your OK, we use Google Analytics cookies to see which pages people use, so we can improve the site. No
+            advertising. <a href="/privacy/">Privacy and cookies</a>
+          </p>
+          <div class="consent-actions">
+            <button type="button" class="btn btn-dark" data-consent="granted">Accept</button>
+            <button type="button" class="btn btn-dark" data-consent="denied">Reject</button>
+          </div>
+        </div>
+      </section>
+
+      <script is:inline define:vars={{ gaId, liveHost }}>
+        const KEY = 'staat-analytics-consent';
+        const YEAR = 365 * 24 * 60 * 60 * 1000;
+        const banner = document.getElementById('consent');
+        const root = document.documentElement;
+
+        const read = () => {
+          try {
+            const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+            return saved && Date.now() - saved.at < YEAR ? saved.choice : null;
+          } catch {
+            return null;
+          }
+        };
+        const save = (choice) => {
+          try {
+            localStorage.setItem(KEY, JSON.stringify({ choice, at: Date.now() }));
+          } catch {}
+        };
+
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+
+        let started = false;
+        const start = () => {
+          if (started) return;
+          started = true;
+          root.dataset.analytics = 'on';
+          gtag('consent', 'default', {
+            analytics_storage: 'granted',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+          });
+          gtag('js', new Date());
+          gtag('config', gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+          if (location.hostname !== liveHost) return;
+          const script = document.createElement('script');
+          script.async = true;
+          script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+          document.head.append(script);
+        };
+
+        // Google sets _ga cookies on the top domain (.standrewsairporttransfer.co.uk); try every level to clear them.
+        const clearCookies = () => {
+          const parts = location.hostname.split('.');
+          const domains = [''];
+          for (let i = 0; i < parts.length - 1; i++) domains.push(`; domain=.${parts.slice(i).join('.')}`);
+          document.cookie.split(';').forEach((cookie) => {
+            const name = cookie.split('=')[0].trim();
+            if (!name.startsWith('_ga')) return;
+            domains.forEach((domain) => {
+              document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain}`;
+            });
+          });
+        };
+
+        const show = (focus) => {
+          banner.hidden = false;
+          if (focus) banner.querySelector('button')?.focus();
+        };
+
+        banner.addEventListener('click', (event) => {
+          const choice = event.target.closest('[data-consent]')?.dataset.consent;
+          if (!choice) return;
+          save(choice);
+          banner.hidden = true;
+          if (choice === 'granted') return start();
+          if (started) {
+            // Withdrawn after accepting: remove the cookies and reload so Google's script is gone.
+            clearCookies();
+            location.reload();
+          }
+        });
+
+        // The footer comes after this script, so wait for the page before showing its Cookie settings buttons.
+        document.addEventListener('DOMContentLoaded', () => {
+          document.querySelectorAll('[data-cookie-settings]').forEach((button) => {
+            button.hidden = false;
+            button.addEventListener('click', () => show(true));
+          });
+        });
+
+        const choice = read();
+        if (choice === 'granted') start();
+        else if (!choice) show(false);
+
+        // Events. Only sent once the visitor has accepted.
+        const track = (name, params) => started && gtag('event', name, params);
+        const areaOf = (el) =>
+          el.closest('.mobile-bar') ? 'mobile bar' : el.closest('.site-header') ? 'header' : el.closest('.site-footer') ? 'footer' : 'page';
+
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href^="tel:"], a[href^="mailto:"]');
+          if (!link) return;
+          const call = link.href.startsWith('tel:');
+          track(call ? 'call_click' : 'email_click', { link_area: areaOf(link) });
+        });
+
+        // The booking form is in an iframe on another address, so we can't see inside it. When the page loses focus to
+        // the form, the visitor has started using it: counted once per page.
+        let bookingStarted = false;
+        window.addEventListener('blur', () => {
+          setTimeout(() => {
+            const frame = document.activeElement;
+            if (bookingStarted || !frame?.classList?.contains('eto-frame')) return;
+            bookingStarted = true;
+            track('booking_form_start', { form: frame.title });
+          });
+        });
+      </script>
+    </>
+  )
+}
+
+<style>
+  .consent {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    z-index: 70;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .consent[hidden] {
+    display: none;
+  }
+
+  .consent-inner {
+    width: min(100%, 44rem);
+    padding: 1.1rem 1.25rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 40px rgb(28 24 38 / 0.28);
+    pointer-events: auto;
+  }
+
+  .consent-title {
+    margin: 0 0 0.3rem;
+    font-weight: 800;
+    color: var(--brand-deep);
+  }
+
+  .consent-text {
+    margin: 0 0 0.9rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .consent-text a {
+    color: var(--brand);
+  }
+
+  /* Accept and Reject look the same: equal choice, as the ICO expects. */
+  .consent-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  @media (max-width: 30rem) {
+    .consent {
+      right: 0.5rem;
+      bottom: calc(0.5rem + env(safe-area-inset-bottom));
+      left: 0.5rem;
+    }
+  }
+</style>

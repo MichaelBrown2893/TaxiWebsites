@@ -20,6 +20,9 @@ export const business = {
   areaServed: ['St Andrews', 'Fife', 'Edinburgh Airport', 'Glasgow Airport'],
   hours: 'Any time, pre-booked',
   facebook: 'https://www.facebook.com/StAndrewsAirportTransfer/',
+  /** Google Analytics 4 Measurement ID (public, safe to commit). null = no analytics and no cookie banner.
+   * Google's script only loads after a visitor accepts, and only on the live address (see Consent.astro). */
+  ga4Id: null as string | null,
   sister: {
     name: 'Calvin Cab',
     url: 'https://calvincab.co.uk/',

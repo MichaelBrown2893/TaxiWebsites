@@ -17,8 +17,16 @@ const pages = [
   '/about/',
   '/contact/',
   '/terms-and-conditions/',
+  '/privacy/',
   '/blog/',
 ];
+
+// These tests visit as someone who has already answered the cookie banner; consent.spec.ts tests the banner itself.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() =>
+    localStorage.setItem('staat-analytics-consent', JSON.stringify({ choice: 'denied', at: Date.now() })),
+  );
+});
 
 for (const path of pages) {
   test(`${path} renders`, async ({ page }) => {

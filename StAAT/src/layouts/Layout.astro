@@ -7,6 +7,7 @@ import emblem from '../assets/emblem.png';
 import logoFull from '../assets/logo-full.png';
 import vans from '../assets/vans.jpg';
 import ogCard from '../assets/og-card.jpg';
+import Consent from '../components/Consent.astro';
 import { business, emailParts, airportFares, golfFares } from '../data/business';
 
 interface Props {
@@ -122,6 +123,7 @@ const { street, locality, region, postcode } = business.address;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <Consent />
 
     <header class="site-header">
       <div class="container header-inner">
@@ -201,6 +203,8 @@ const { street, locality, region, postcode } = business.address;
             <li><a href="/blog/">Blog</a></li>
             <li><a href="/my-account/">My account</a></li>
             <li><a href="/terms-and-conditions/">Terms and conditions</a></li>
+            <li><a href="/privacy/">Privacy and cookies</a></li>
+            {business.ga4Id && <li><button type="button" class="link-button" data-cookie-settings hidden>Cookie settings</button></li>}
             <li><a href={business.facebook} rel="noopener">Facebook</a></li>
           </ul>
         </div>
@@ -423,6 +427,22 @@ const { street, locality, region, postcode } = business.address;
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .link-button {
+    padding: 0;
+    font: inherit;
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .link-button[hidden] {
+    display: none;
   }
 
   .footer-legal {

@@ -1,0 +1,105 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { business, emailParts } from '../data/business';
+
+const { street, locality, region, postcode } = business.address;
+const owner = business.legalName ?? business.name;
+---
+
+<Layout
+  title="Privacy and cookies"
+  description="How St Andrews Airport Transfer uses your details when you book, and the cookies on this website."
+>
+  <PageHero eyebrow="Legal" title="Privacy and cookies" />
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Who we are</h2>
+      <p>
+        {owner}, {street}, {locality}, {region} {postcode}. We decide how your details are used. Questions about your
+        details: email <a href={`mailto:${business.email}`}>{emailParts.user}@<wbr />{emailParts.domain}</a> or call{' '}
+        <a href={business.phone.href}>{business.phone.display}</a>.
+      </p>
+
+      <h2>What we collect and why</h2>
+      <ul>
+        <li>
+          <strong>When you book:</strong> your name, phone number, email, pick-up and drop-off, flight details and any
+          notes, so we can do the journey and keep in touch about it.
+        </li>
+        <li>
+          <strong>When you call or email:</strong> what you tell us, to answer you and arrange your journey.
+        </li>
+        <li>
+          <strong>Business accounts:</strong> contact and invoicing details, to run the account.
+        </li>
+      </ul>
+      <p>
+        We keep booking and payment records for as long as the law requires for our accounts, and don't use your details
+        for marketing.
+      </p>
+
+      <h2>Who else sees them</h2>
+      <p>
+        Our booking form is run by our booking system provider, which stores bookings for us. If you pay online, the
+        payment provider handles your card details; we never see them. We don't sell your details to anyone.
+      </p>
+
+      <h2>Cookies</h2>
+      <ul>
+        <li>
+          <strong>Needed for the site to work:</strong> the booking form may set its own cookies so your booking goes
+          through. If you choose whether to allow analytics, your choice is kept in your browser so we don't ask on
+          every page.
+        </li>
+        {
+          business.ga4Id && (
+            <li>
+              <strong>Google Analytics, only if you accept:</strong> cookies named <code>_ga</code> and{' '}
+              <code>_ga_…</code>, kept for up to 2 years. They tell us which pages are visited and whether people call
+              or start a booking, without telling us who you are. Google may process this data outside the UK. We
+              have turned off Google's advertising features.
+            </li>
+          )
+        }
+      </ul>
+      {
+        business.ga4Id && (
+          <p>
+            You can change your mind at any time with{' '}
+            <button type="button" class="inline-button" data-cookie-settings hidden>
+              Cookie settings
+            </button>
+            <noscript>Cookie settings</noscript> at the bottom of every page.
+          </p>
+        )
+      }
+
+      <h2>Your rights</h2>
+      <p>
+        You can ask to see the details we hold about you, to correct them, or to delete them where we don't need to keep
+        them. If you're unhappy with how we've used your details, please tell us first. You can also complain to the
+        Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .inline-button {
+    padding: 0;
+    font: inherit;
+    color: var(--brand);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .inline-button[hidden] {
+    display: none;
+  }
+</style>
