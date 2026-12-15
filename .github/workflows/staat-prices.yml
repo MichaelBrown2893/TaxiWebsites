@@ -19,6 +19,10 @@ on:
         description: Allow a price to change by more than half (only when you're sure it isn't a typo)
         type: boolean
         default: false
+      upload:
+        description: Test and upload the site even if no price changed
+        type: boolean
+        default: false
 
 permissions:
   contents: write # commit the new prices
@@ -58,13 +62,13 @@ jobs:
         run: node --env-file=.env.staging scripts/prices.mjs
 
       - name: Install
-        if: steps.prices.outputs.changed == 'true'
+        if: steps.prices.outputs.changed == 'true' || inputs.upload
         run: |
           npm ci
           npx playwright install --with-deps chromium
 
       - name: Test
-        if: steps.prices.outputs.changed == 'true'
+        if: steps.prices.outputs.changed == 'true' || inputs.upload
         env:
           CI: 'true'
         run: |
@@ -72,7 +76,7 @@ jobs:
           npx playwright test
 
       - name: Upload
-        if: steps.prices.outputs.changed == 'true'
+        if: steps.prices.outputs.changed == 'true' || inputs.upload
         env:
           SSH_KEY: ${{ secrets.STAAT_SSH_KEY }}
           KNOWN_HOSTS: ${{ secrets.STAAT_KNOWN_HOSTS }}
