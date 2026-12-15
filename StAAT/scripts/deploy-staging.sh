@@ -7,6 +7,7 @@
 #   STAGING_HTPASSWD  full server path of the password file inside that folder
 #   STAGING_URL       https address of the staging site
 #   STAGING_CONTROL   optional: path of an open ssh control socket, so no password prompt
+#   SSHPASS           optional (GitHub Action only): the SFTP password, used through sshpass
 #
 # The password file (.htpasswd) on the server is never touched. Every upload adds the
 # password rules back to .htaccess, then checks the site still refuses visitors without one.
@@ -24,11 +25,18 @@ case "$STAGING_DIR" in
 esac
 
 SSH=(ssh)
+[ -n "${SSHPASS:-}" ] && command -v sshpass >/dev/null && SSH=(sshpass -e ssh)
 [ -n "${STAGING_CONTROL:-}" ] && [ -S "$STAGING_CONTROL" ] && SSH+=(-o "ControlPath=$STAGING_CONTROL")
 
 # Make sure the password file exists and has at least one login before going any further.
 if ! "${SSH[@]}" "$STAGING_SSH" "test -s '$STAGING_HTPASSWD'"; then
   echo "No password set in $STAGING_HTPASSWD; set one with: htpasswd -B -c $STAGING_HTPASSWD <user>"; exit 1
+fi
+
+# Prices arrive from the owner's Sheet as commits by the GitHub Action. Uploading from an older checkout
+# would put the old prices back, so stop if GitHub has commits this checkout doesn't.
+if git fetch -q origin main 2>/dev/null && ! git merge-base --is-ancestor origin/main HEAD; then
+  echo "GitHub has newer commits (perhaps new prices from the Sheet). Run git pull first."; exit 1
 fi
 
 npm run build

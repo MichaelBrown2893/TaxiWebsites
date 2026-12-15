@@ -1,0 +1,109 @@
+name: StAAT prices
+
+# Checks the owner's price Sheet every 30 minutes (see StAAT/scripts/prices.mjs). If a price changed and the
+# Sheet passes every check, it tests the site, uploads it, and commits the new StAAT/src/data/prices.json.
+# A problem in the Sheet fails the run without touching the site; the run's summary says what to fix.
+#
+# Secrets (Settings → Secrets and variables → Actions):
+#   STAAT_STAGING_ENV     the lines of StAAT/.env.staging, including PRICES_CSV_URL (not STAGING_CONTROL)
+#   STAAT_KNOWN_HOSTS     the server's host key line, from: ssh-keygen -F <ssh host>
+#   STAAT_SSH_KEY         a deploy key whose public half is in the server's ~/.ssh/authorized_keys
+#   STAAT_SFTP_PASSWORD   only if there's no key: the SFTP password, used through sshpass
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      allow_big_changes:
+        description: Allow a price to change by more than half (only when you're sure it isn't a typo)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # commit the new prices
+  actions: write # keep the schedule switched on (GitHub pauses schedules after 60 quiet days)
+
+concurrency:
+  group: staat-prices
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: StAAT
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: StAAT/package-lock.json
+
+      - name: Settings
+        env:
+          STAGING_ENV: ${{ secrets.STAAT_STAGING_ENV }}
+        run: |
+          [ -n "$STAGING_ENV" ] || { echo "The STAAT_STAGING_ENV secret isn't set."; exit 1; }
+          printf '%s\n' "$STAGING_ENV" > .env.staging
+
+      - name: Read the price Sheet
+        id: prices
+        env:
+          ALLOW_BIG_CHANGES: ${{ inputs.allow_big_changes && 'true' || 'false' }}
+        run: node --env-file=.env.staging scripts/prices.mjs
+
+      - name: Install
+        if: steps.prices.outputs.changed == 'true'
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Test
+        if: steps.prices.outputs.changed == 'true'
+        env:
+          CI: 'true'
+        run: |
+          npm run test:prices
+          npx playwright test
+
+      - name: Upload
+        if: steps.prices.outputs.changed == 'true'
+        env:
+          SSH_KEY: ${{ secrets.STAAT_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.STAAT_KNOWN_HOSTS }}
+          SFTP_PASSWORD: ${{ secrets.STAAT_SFTP_PASSWORD }}
+        run: |
+          [ -n "$KNOWN_HOSTS" ] || { echo "The STAAT_KNOWN_HOSTS secret isn't set."; exit 1; }
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          if [ -n "$SSH_KEY" ]; then
+            printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          elif [ -n "$SFTP_PASSWORD" ]; then
+            sudo apt-get install -y -qq sshpass >/dev/null
+            export SSHPASS="$SFTP_PASSWORD"
+          else
+            echo "Neither STAAT_SSH_KEY nor STAAT_SFTP_PASSWORD is set."; exit 1
+          fi
+          npm run deploy:staging
+
+      - name: Save the new prices
+        if: steps.prices.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/prices.json
+          git commit -m "StAAT: new prices from the owner's Sheet"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Keep the schedule switched on
+        if: github.event_name == 'schedule'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/staat-prices.yml/enable"

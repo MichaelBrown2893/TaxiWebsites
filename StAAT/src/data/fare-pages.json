@@ -1,0 +1,7 @@
+{
+  "_note": "Fares that have a page of their own. These rows must stay in the owner's price Sheet (scripts/prices.mjs checks).",
+  "Edinburgh Airport": { "section": "airport", "href": "/edinburgh-airport-to-st-andrews/" },
+  "Glasgow Airport": { "section": "airport", "href": "/glasgow-airport-to-st-andrews/" },
+  "Carnoustie": { "section": "golf", "href": "/golf-transfers/carnoustie/" },
+  "Gleneagles": { "section": "golf", "href": "/golf-transfers/gleneagles/" }
+}

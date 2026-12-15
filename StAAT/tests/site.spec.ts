@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
 const pages = [
   '/',
@@ -242,5 +243,32 @@ test('the menu never runs into the logo', async ({ page, isMobile }) => {
         document.querySelector('.brand')!.getBoundingClientRect().right,
     );
     expect(gap, `menu overlaps the logo at ${width}px`).toBeGreaterThan(16);
+  }
+});
+
+test('prices on every page come from prices.json, blog posts included', async ({ page }) => {
+  const prices = JSON.parse(readFileSync(new URL('../src/data/prices.json', import.meta.url), 'utf8'));
+  const price = (list: { destination: string; price: number }[], name: string) =>
+    list.find((fare) => fare.destination === name)!.price;
+
+  await page.goto('/fares/');
+  for (const fare of [...prices.airport, ...prices.golf, ...prices.local]) {
+    const row = page.locator('tr').filter({ has: page.locator('th, td').getByText(fare.destination, { exact: true }) });
+    await expect(row.first()).toContainText(`£${fare.price}`);
+  }
+
+  await page.goto('/blog/edinburgh-airport-to-st-andrews/');
+  const edinburgh = page.locator('article, main').first();
+  await expect(edinburgh).toContainText(`from £${price(prices.airport, 'Edinburgh Airport')} each way`);
+  await expect(edinburgh).toContainText(`for £${prices.meetAndGreet} extra`);
+  await expect(edinburgh).toContainText(`is from £${price(prices.local, 'Leuchars')}.`);
+
+  await page.goto('/blog/golf-trips-from-st-andrews/');
+  const golf = page.locator('article, main').first();
+  await expect(golf).toContainText(`each way: from £${price(prices.golf, 'Gleneagles')}`);
+  await expect(golf).toContainText(`around £${prices.perMile} a mile`);
+  for (const path of ['/blog/edinburgh-airport-to-st-andrews/', '/blog/golf-trips-from-st-andrews/']) {
+    await page.goto(path);
+    await expect(page.locator('body')).not.toContainText('{{price');
   }
 });

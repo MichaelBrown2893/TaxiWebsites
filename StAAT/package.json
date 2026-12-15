@@ -10,15 +10,19 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "playwright test",
+    "test:prices": "node --test scripts/prices.test.mjs",
     "deploy:staging": "scripts/deploy-staging.sh",
+    "prices": "node --env-file-if-exists=.env.staging scripts/prices.mjs",
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "0.4.1",
     "@astrojs/sitemap": "^3.7.4",
     "@fontsource-variable/inter": "^5.3.0",
     "@lucide/astro": "^1.45.0",
     "astro": "^7.3.2",
-    "iframe-resizer": "^3.6.2"
+    "iframe-resizer": "^3.6.2",
+    "satteri": "^0.10.5"
   },
   "allowScripts": {
     "esbuild": true

@@ -8,13 +8,13 @@ St Andrews is a brilliant base for a golf trip. The Old Course and the other St 
 
 ## Courses in St Andrews
 
-For the Old Course, the other St Andrews Links courses, the Castle Course, the Duke's, Fairmont St Andrews and Kingsbarns, you only need a local taxi. Our sister company Calvin Cab runs [golf course taxis](https://calvincab.co.uk/golf-course-taxi/) from your hotel to the first tee, including Kingsbarns from £30.
+For the Old Course, the other St Andrews Links courses, the Castle Course, the Duke's, Fairmont St Andrews and Kingsbarns, you only need a local taxi. Our sister company Calvin Cab runs [golf course taxis](https://calvincab.co.uk/golf-course-taxi/) from your hotel to the first tee, including Kingsbarns from £{{price:Kingsbarns}}.
 
 ## Carnoustie
 
 Carnoustie Golf Links, in Angus, has hosted The Open many times and is under an hour from St Andrews.
 
-- Fixed price from St Andrews, each way: from £80
+- Fixed price from St Andrews, each way: from £{{price:Carnoustie}}
 - Journey time: under an hour
 
 [Carnoustie golf transfers](/golf-transfers/carnoustie/)
@@ -23,14 +23,14 @@ Carnoustie Golf Links, in Angus, has hosted The Open many times and is under an 
 
 Gleneagles, in Perthshire, hosted the 2014 Ryder Cup. It's about an hour from St Andrews.
 
-- Fixed price from St Andrews, each way: from £169
+- Fixed price from St Andrews, each way: from £{{price:Gleneagles}}
 - Journey time: about an hour, depending on traffic
 
 [Gleneagles golf transfers](/golf-transfers/gleneagles/)
 
 ## Further afield
 
-We cover the main golfing areas in Scotland as part of a St Andrews trip. As a guide, longer journeys cost around £3 a mile, and you'll see a fixed price before you book.
+We cover the main golfing areas in Scotland as part of a St Andrews trip. As a guide, longer journeys cost around £{{price:Per mile}} a mile, and you'll see a fixed price before you book.
 
 ## Travelling with clubs
 

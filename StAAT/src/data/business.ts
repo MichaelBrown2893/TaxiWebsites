@@ -1,3 +1,7 @@
+import prices from './prices.json';
+import farePages from './fare-pages.json';
+import { formatPounds } from '../lib/prices.mjs';
+
 export const business = {
   name: 'St Andrews Airport Transfer',
   // Parked by the owner; must be added to the footer before launch if the business is a limited company.
@@ -30,28 +34,24 @@ export type Fare = { destination: string; price: number; href?: string };
 // ("from"): the exact fixed price depends on the customer's requirements, quoted on the booking form or by phone.
 // The only listed extra is meet-and-greet.
 
-export const airportFares: Fare[] = [
-  { destination: 'Edinburgh Airport', price: 155, href: '/edinburgh-airport-to-st-andrews/' },
-  { destination: 'Glasgow Airport', price: 200, href: '/glasgow-airport-to-st-andrews/' },
-  // Aberdeen and Dundee have no pages of their own (owner's decision): listed in the fare tables only.
-  { destination: 'Aberdeen Airport', price: 265 },
-  { destination: 'Dundee Airport', price: 50 },
-];
+// The prices come from the owner's Google Sheet: scripts/prices.mjs checks it and writes src/data/prices.json, and
+// a GitHub Action does that on a schedule and republishes the site. Pages for a fare are listed in fare-pages.json.
+const pageFor = (fare: Fare): Fare => {
+  const page = (farePages as Record<string, { href: string } | string>)[fare.destination];
+  return typeof page === 'object' ? { ...fare, href: page.href } : { ...fare };
+};
 
-export const golfFares: Fare[] = [
-  { destination: 'Carnoustie', price: 80, href: '/golf-transfers/carnoustie/' },
-  { destination: 'Gleneagles', price: 169, href: '/golf-transfers/gleneagles/' },
-];
+export const airportFares: Fare[] = prices.airport.map(pageFor);
 
-export const localFaresViaSister: Fare[] = [
-  { destination: 'Leuchars', price: 20 },
-  { destination: 'Kingsbarns', price: 30 },
-  { destination: 'Dundee', price: 40 },
-];
+export const golfFares: Fare[] = prices.golf.map(pageFor);
 
-export const meetAndGreetPrice = 20;
+/** Local journeys, run by the sister company. */
+export const localFaresViaSister: Fare[] = prices.local.map(pageFor);
 
-export const perMileRate = 3;
+export const meetAndGreetPrice = formatPounds(prices.meetAndGreet);
+
+/** Display text: "3", or "2.50" if the owner sets pence. */
+export const perMileRate = formatPounds(prices.perMile);
 
 /** "A, B and C" */
 export const listAnd = (items: string[]) => new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(items);

@@ -1,0 +1,17 @@
+St Andrews Airport Transfer: website prices,,,
+"Change a number in the Price column. The website updates within the hour, after checking every price looks sensible.",,,
+"Also change the same price in the booking system (ETO), or online quotes won't match the website.",,,
+"To add a journey, add a row with Type Airport, Golf or Local. Keep Edinburgh Airport, Glasgow Airport, Carnoustie and Gleneagles: they have their own pages.",,,
+,,,
+Type,Journey (between St Andrews and…),Price from (£),Notes
+Airport,Edinburgh Airport,155,
+Airport,Glasgow Airport,200,
+Airport,Aberdeen Airport,265,
+Airport,Dundee Airport,50,
+Golf,Carnoustie,80,
+Golf,Gleneagles,169,
+Local,Leuchars,20,Calvin Cab
+Local,Kingsbarns,30,Calvin Cab
+Local,Dundee,40,Calvin Cab
+Extra,Meet-and-greet,20,At arrivals with a name board
+Extra,Per mile,3,"Other journeys, as a guide"
