@@ -276,3 +276,22 @@ test('prices on every page come from prices.json, blog posts included', async ({
     await expect(page.locator('body')).not.toContainText('{{price');
   }
 });
+
+test('link preview card and icons are served', async ({ page, request }) => {
+  await page.goto('/');
+  const og = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect(og).toMatch(/og-card/);
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+  const local = new URL(og!).pathname;
+  const card = await request.get(local);
+  expect(card.status()).toBe(200);
+  expect(card.headers()['content-type']).toContain('image/jpeg');
+
+  const icons = await page
+    .locator('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
+  expect(icons.length).toBe(4);
+  for (const href of [...icons, '/favicon.ico']) {
+    expect((await request.get(href)).status(), href).toBe(200);
+  }
+});

@@ -6,6 +6,7 @@ import { ChevronDown, Menu, X } from '@lucide/astro';
 import emblem from '../assets/emblem.png';
 import logoFull from '../assets/logo-full.png';
 import vans from '../assets/vans.jpg';
+import ogCard from '../assets/og-card.jpg';
 import { business, emailParts, airportFares, golfFares } from '../data/business';
 
 interface Props {
@@ -20,8 +21,11 @@ const { title, description, noindex = false, schema = [] } = Astro.props;
 const path = Astro.url.pathname;
 const pageTitle = path === '/' ? title : `${title} | ${business.name}`;
 const canonical = new URL(path, Astro.site);
-const ogImage = await getImage({ src: vans, width: 1200, format: 'jpg' });
+// The link-preview card (1200x630) shown when the site is shared; remake it with scripts/og-card/ (see README there).
+const ogImage = await getImage({ src: ogCard, width: 1200, height: 630, format: 'jpg' });
 const ogImageUrl = new URL(ogImage.src, Astro.site).href;
+// Google's business listing still gets a real photo of the vehicles.
+const vansImage = await getImage({ src: vans, width: 1200, format: 'jpg' });
 const schemaLogo = await getImage({ src: logoFull, width: 600, format: 'png' });
 
 const localBusiness = {
@@ -32,7 +36,7 @@ const localBusiness = {
   url: `${business.url}/`,
   telephone: business.phone.href.replace('tel:', ''),
   email: business.email,
-  image: ogImageUrl,
+  image: new URL(vansImage.src, Astro.site).href,
   logo: new URL(schemaLogo.src, Astro.site).href,
   address: {
     '@type': 'PostalAddress',
@@ -97,8 +101,11 @@ const { street, locality, region, postcode } = business.address;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- ?v=2: browsers and one.com's cache held on to WordPress's old icon; a new address makes them fetch ours. -->
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/icon-192.png?v=2" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#1c1826" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={business.name} />
@@ -107,6 +114,10 @@ const { street, locality, region, postcode } = business.address;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${business.name}: airport and golf transfers from St Andrews. Call ${business.phone.display}.`} />
+    <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={jsonLd} />
   </head>
   <body>
