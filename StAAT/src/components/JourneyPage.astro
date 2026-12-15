@@ -27,7 +27,7 @@ const { metaTitle, description, eyebrow, title, lead, image, destination, fare, 
   Astro.props;
 
 const facts = [
-  { icon: Tag, label: 'Fixed fare', value: `£${fare}` },
+  { icon: Tag, label: 'Fixed fare, one way', value: `£${fare}` },
   ...(journeyTime ? [{ icon: Clock, label: 'Journey time', value: journeyTime }] : []),
   { icon: Users, label: 'Passengers', value: 'Up to 8' },
 ];

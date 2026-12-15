@@ -64,7 +64,7 @@ const gbpPence = new Intl.NumberFormat('en-GB', { style: 'currency', currency: '
                 <thead>
                   <tr>
                     <th scope="col">From St Andrews to</th>
-                    <th scope="col">Fixed fare</th>
+                    <th scope="col">One‑way fare</th>
                     <th scope="col">Each, if {groupSize} share</th>
                   </tr>
                 </thead>
@@ -84,7 +84,7 @@ const gbpPence = new Intl.NumberFormat('en-GB', { style: 'currency', currency: '
           )
         }
         <p class="note fares-note">
-          Fixed fares, confirmed when you book.{fareCoversWholeVehicle && ' Each share is the fare split equally.'}
+          Fixed one-way fares for the whole vehicle, confirmed when you book.{fareCoversWholeVehicle && ' Each share is the fare split equally.'}
         </p>
       </div>
     </div>
@@ -114,5 +114,14 @@ const gbpPence = new Intl.NumberFormat('en-GB', { style: 'currency', currency: '
   .split-table td:nth-child(2) {
     font-weight: 600;
     color: var(--muted);
+  }
+
+  /* Three columns need tighter cells to fit the smallest phones. */
+  @media (max-width: 24rem) {
+    .split-table th,
+    .split-table td {
+      padding: 0.75rem 0.55rem;
+      font-size: 0.9rem;
+    }
   }
 </style>

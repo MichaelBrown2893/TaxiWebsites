@@ -109,6 +109,11 @@ test('no page scrolls sideways on a narrow phone', async ({ page, isMobile }) =>
 
   for (const path of [...pages, '/blog/edinburgh-airport-to-st-andrews/', '/blog/golf-trips-from-st-andrews/']) {
     await page.goto(path);
+    // Tables sit in rounded cards that clip their content, so a too-wide table is cut off rather than scrolling.
+    const clipped = await page.evaluate(() =>
+      [...document.querySelectorAll('.table-card')].filter((card) => card.scrollWidth > card.clientWidth + 1).length,
+    );
+    expect(clipped, `${path} has a fares table cut off at ${width}px`).toBe(0);
     // Compare with the fixed viewport width: on mobile the layout viewport grows to fit overflowing content.
     const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(pageWidth, path).toBeLessThanOrEqual(width);

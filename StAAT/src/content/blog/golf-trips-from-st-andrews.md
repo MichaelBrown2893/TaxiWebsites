@@ -14,7 +14,7 @@ For the Old Course, the other St Andrews Links courses, the Castle Course, the D
 
 Carnoustie Golf Links, in Angus, has hosted The Open many times and is under an hour from St Andrews.
 
-- Fixed fare from St Andrews: £80
+- Fixed one-way fare from St Andrews: £80
 - Journey time: under an hour
 
 [Carnoustie golf transfers](/golf-transfers/carnoustie/)
@@ -23,7 +23,7 @@ Carnoustie Golf Links, in Angus, has hosted The Open many times and is under an 
 
 Gleneagles, in Perthshire, hosted the 2014 Ryder Cup. It's about an hour from St Andrews.
 
-- Fixed fare from St Andrews: £150
+- Fixed one-way fare from St Andrews: £150
 - Journey time: about an hour, depending on traffic
 
 [Gleneagles golf transfers](/golf-transfers/gleneagles/)

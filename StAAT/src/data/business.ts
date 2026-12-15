@@ -25,9 +25,10 @@ export const business = {
 
 export type Fare = { destination: string; price: number; href?: string };
 
-// TODO(owner): confirm per vehicle or per person, MG5 vs Trafic price, one-way, and night/weekend rates.
-// The student page splits fares per person on the basis that one fare covers the whole vehicle, up to 8 passengers.
-// If the owner says fares are per person, or the 8-seater costs more, set this to false: the split disappears.
+// Confirmed by the owner (Dec 2026): fares are one way and cover the whole vehicle. The only extra is meet-and-greet.
+// TODO(owner): confirm the fare is the same whether the MG5 or a Renault Trafic is sent.
+// The student page splits fares per person because one fare covers the whole vehicle, up to 8 passengers.
+// If the 8-seater ever costs more, set this to false: the split disappears.
 export const fareCoversWholeVehicle = true;
 
 export const airportFares: Fare[] = [
