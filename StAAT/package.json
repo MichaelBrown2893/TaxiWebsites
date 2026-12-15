@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node -e \"require('fs').rmSync('node_modules/.astro/data-store.json',{force:true})\" && astro build",
     "preview": "astro preview",
     "test": "playwright test",
     "test:prices": "node --test scripts/prices.test.mjs",
