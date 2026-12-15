@@ -17,6 +17,7 @@ import PageHero from '../components/PageHero.astro';
 import EtoFrame from '../components/EtoFrame.astro';
 import FareTable from '../components/FareTable.astro';
 import CallPrompt from '../components/CallPrompt.astro';
+import PriceNote from '../components/PriceNote.astro';
 import Cta from '../components/Cta.astro';
 import heroImage from '../assets/photos/hero.jpg';
 import airportImage from '../assets/photos/airport.jpg';
@@ -27,6 +28,7 @@ import {
   business,
   airportFares,
   golfFares,
+  listAnd,
   localFaresViaSister,
   meetAndGreetPrice,
   perMileRate,
@@ -34,22 +36,22 @@ import {
 
 const trust = [
   { icon: ShieldCheck, label: 'Fife Council licensed' },
-  { icon: Tag, label: 'Fixed fares' },
+  { icon: Tag, label: 'Fixed prices, not metered' },
   { icon: PlaneLanding, label: 'Flight tracking' },
 ];
 
 const steps = [
   { icon: MapPin, title: 'Tell us the journey', text: 'Pickup, drop-off, date and time, or your flight.' },
-  { icon: Tag, title: 'Get a fixed price', text: 'You see the fare before you book.' },
+  { icon: Tag, title: 'Get a fixed price', text: 'You see your price before you book.' },
   { icon: CalendarCheck, title: 'Confirm', text: "You're sent a confirmation, with updates if anything changes." },
 ];
 
 const services = [
   {
     title: 'Airport transfers',
-    text: 'Edinburgh and Glasgow airports, with flight tracking and meet-and-greet in arrivals.',
+    text: 'Edinburgh, Glasgow and Aberdeen airports, with flight tracking and meet-and-greet in arrivals.',
     image: airportImage,
-    links: airportFares.map((fare) => ({ href: fare.href ?? '/fares/', label: `${fare.destination} £${fare.price}` })),
+    links: airportFares.map((fare) => ({ href: fare.href ?? '/fares/', label: `${fare.destination} from £${fare.price}` })),
   },
   {
     title: 'Golf transfers',
@@ -95,13 +97,13 @@ const posts = (await getCollection('blog'))
 
 <Layout
   title="St Andrews Airport Transfer | Airport and golf transfers"
-  description="Pre-booked transfers between St Andrews and Edinburgh Airport (£165), Glasgow Airport (£210) and golf courses including Carnoustie and Gleneagles, both ways. Fixed fares, flight tracking."
+  description={`Pre-booked transfers between St Andrews, ${listAnd(airportFares.map((fare) => `${fare.destination} (from £${fare.price})`))}, and golf courses including Carnoustie and Gleneagles, both ways. Fixed prices, flight tracking.`}
 >
   <PageHero
     home
-    eyebrow="St Andrews · Edinburgh · Glasgow"
+    eyebrow="St Andrews · Edinburgh · Glasgow · Aberdeen"
     title="Airport and golf transfers to and from St Andrews"
-    lead="Pre-booked transfers between St Andrews, Edinburgh and Glasgow airports and Scotland's great golf courses, in either direction. Fixed fares, flight tracking and room for your clubs."
+    lead="Pre-booked transfers between St Andrews, Edinburgh, Glasgow and Aberdeen airports and Scotland's great golf courses, in either direction. Fixed prices, flight tracking and room for your clubs."
     image={heroImage}
   >
     <Cta onDark bookHref="#book" />
@@ -191,8 +193,8 @@ const posts = (await getCollection('blog'))
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Fares</p>
-        <h2>Fixed fares, either direction</h2>
-        <p>No surprises. Each fare is per journey, for the whole vehicle, and confirmed when you book.</p>
+        <h2>Fixed prices, either direction</h2>
+        <PriceNote bookHref="#book" class="section-note" />
       </div>
       <div class="grid grid-2">
         <div>

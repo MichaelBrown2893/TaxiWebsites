@@ -6,7 +6,11 @@ import EtoFrame from '../../components/EtoFrame.astro';
 import Cta from '../../components/Cta.astro';
 import CallPrompt from '../../components/CallPrompt.astro';
 import golfImage from '../../assets/photos/golf.jpg';
-import { business, golfFares, perMileRate } from '../../data/business';
+import { business, fareFor, golfFares, perMileRate } from '../../data/business';
+import PriceNote from '../../components/PriceNote.astro';
+
+const carnoustie = fareFor(golfFares, 'Carnoustie');
+const gleneagles = fareFor(golfFares, 'Gleneagles');
 
 const faqs = [
   {
@@ -16,7 +20,7 @@ const faqs = [
   },
   {
     question: 'Which courses do you go to?',
-    answer: `Carnoustie and Gleneagles at fixed fares, and the main golfing areas in Scotland as part of a St Andrews trip, at around £${perMileRate} a mile.`,
+    answer: `Carnoustie from £${carnoustie} and Gleneagles from £${gleneagles}, and the main golfing areas in Scotland as part of a St Andrews trip, at around £${perMileRate} a mile. All at a fixed price, quoted before you book.`,
   },
   {
     question: 'What about the Old Course and courses in St Andrews?',
@@ -37,13 +41,13 @@ const faqSchema = {
 
 <Layout
   title="Golf transfers from St Andrews"
-  description="Golf transfers from St Andrews to Carnoustie (£80), Gleneagles (£150) and courses across Scotland. Room for clubs, groups of up to 8."
+  description={`Golf transfers from St Andrews to Carnoustie (from £${carnoustie}), Gleneagles (from £${gleneagles}) and courses across Scotland. Fixed prices, room for clubs, groups of up to 8.`}
   schema={[faqSchema]}
 >
   <PageHero
     eyebrow="Golf transfers"
     title="Golf transfers from St Andrews"
-    lead="Carnoustie, Gleneagles and Scotland's great courses, there and back, with room for your clubs. Fixed fares, booked ahead."
+    lead="Carnoustie, Gleneagles and Scotland's great courses, there and back, with room for your clubs. Fixed prices, booked ahead."
     image={golfImage}
   >
     <Cta onDark bookHref="#book" />
@@ -52,8 +56,9 @@ const faqSchema = {
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Fixed fares</p>
+        <p class="eyebrow">Fixed prices</p>
         <h2>Popular golf transfers</h2>
+        <PriceNote bookHref="#book" />
       </div>
       <div class="grid grid-3">
         {
@@ -63,7 +68,7 @@ const faqSchema = {
                 <Flag size={22} />
               </span>
               <h3>St Andrews to {fare.destination}</h3>
-              <p class="route-price">£{fare.price}</p>
+              <p class="route-price"><span class="route-from">from</span> £{fare.price}</p>
               <span class="route-link">
                 Details <ArrowRight size={16} />
               </span>
@@ -142,6 +147,12 @@ const faqSchema = {
   .route-card:hover {
     box-shadow: var(--shadow);
     transform: translateY(-3px);
+  }
+
+  .route-from {
+    font-size: 0.6em;
+    font-weight: 600;
+    color: var(--muted);
   }
 
   .route-price {

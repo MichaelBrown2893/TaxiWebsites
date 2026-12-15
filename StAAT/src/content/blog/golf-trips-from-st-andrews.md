@@ -1,6 +1,6 @@
 ---
 title: 'Golf trips from St Andrews: Carnoustie, Gleneagles and beyond'
-description: "Getting from St Andrews to Carnoustie, Gleneagles and Scotland's other great courses, with journey times, fixed fares and tips for travelling with clubs."
+description: "Getting from St Andrews to Carnoustie, Gleneagles and Scotland's other great courses, with journey times, fixed prices and tips for travelling with clubs."
 pubDate: 2026-09-13
 ---
 
@@ -8,13 +8,13 @@ St Andrews is a brilliant base for a golf trip. The Old Course and the other St 
 
 ## Courses in St Andrews
 
-For the Old Course, the other St Andrews Links courses, the Castle Course, the Duke's, Fairmont St Andrews and Kingsbarns, you only need a local taxi. Our sister company Calvin Cab runs [golf course taxis](https://calvincab.co.uk/golf-course-taxi/) from your hotel to the first tee, including a fixed £30 to Kingsbarns.
+For the Old Course, the other St Andrews Links courses, the Castle Course, the Duke's, Fairmont St Andrews and Kingsbarns, you only need a local taxi. Our sister company Calvin Cab runs [golf course taxis](https://calvincab.co.uk/golf-course-taxi/) from your hotel to the first tee, including Kingsbarns from £30.
 
 ## Carnoustie
 
 Carnoustie Golf Links, in Angus, has hosted The Open many times and is under an hour from St Andrews.
 
-- Fixed fare from St Andrews, each way: £80
+- Fixed price from St Andrews, each way: from £80
 - Journey time: under an hour
 
 [Carnoustie golf transfers](/golf-transfers/carnoustie/)
@@ -23,7 +23,7 @@ Carnoustie Golf Links, in Angus, has hosted The Open many times and is under an 
 
 Gleneagles, in Perthshire, hosted the 2014 Ryder Cup. It's about an hour from St Andrews.
 
-- Fixed fare from St Andrews, each way: £150
+- Fixed price from St Andrews, each way: from £169
 - Journey time: about an hour, depending on traffic
 
 [Gleneagles golf transfers](/golf-transfers/gleneagles/)

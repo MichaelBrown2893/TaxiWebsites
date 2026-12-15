@@ -1,0 +1,24 @@
+---
+import { business } from '../data/business';
+
+interface Props {
+  /** Where "booking form" links to: /book/ by default, #book on pages that embed the form. */
+  bookHref?: string;
+  class?: string;
+}
+
+const { bookHref = '/book/', class: className } = Astro.props;
+---
+
+<p class:list={['note', 'price-note', className]}>
+  Prices are fixed, not metered, and are per vehicle, each way. These are starting prices: yours depends on your
+  journey, so get a fixed quote on the <a href={bookHref}>booking form</a> or call{' '}
+  <a href={business.phone.href}>{business.phone.display}</a>.
+</p>
+
+<style>
+  /* Its own spacing: a parent page's scoped styles don't reach a component's elements. */
+  .price-note {
+    margin-top: 0.9rem;
+  }
+</style>

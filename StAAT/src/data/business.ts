@@ -25,17 +25,20 @@ export const business = {
 
 export type Fare = { destination: string; price: number; href?: string };
 
-// Confirmed by the owner (Dec 2026): fares are per journey (each way, not return), cover the whole vehicle, and cost
-// the same whether the MG5 or a Renault Trafic is sent. The only extra is meet-and-greet.
+// Confirmed by the owner (Dec 2026): prices are fixed (not metered), per journey (each way, not return), cover the
+// whole vehicle, and are the same whether the MG5 or a Renault Trafic is sent. The prices listed are the minimum
+// ("from"): the exact fixed price depends on the customer's requirements, quoted on the booking form or by phone.
+// The only listed extra is meet-and-greet.
 
 export const airportFares: Fare[] = [
-  { destination: 'Edinburgh Airport', price: 165, href: '/edinburgh-airport-to-st-andrews/' },
-  { destination: 'Glasgow Airport', price: 210, href: '/glasgow-airport-to-st-andrews/' },
+  { destination: 'Edinburgh Airport', price: 155, href: '/edinburgh-airport-to-st-andrews/' },
+  { destination: 'Glasgow Airport', price: 200, href: '/glasgow-airport-to-st-andrews/' },
+  { destination: 'Aberdeen Airport', price: 265 },
 ];
 
 export const golfFares: Fare[] = [
   { destination: 'Carnoustie', price: 80, href: '/golf-transfers/carnoustie/' },
-  { destination: 'Gleneagles', price: 150, href: '/golf-transfers/gleneagles/' },
+  { destination: 'Gleneagles', price: 169, href: '/golf-transfers/gleneagles/' },
 ];
 
 export const localFaresViaSister: Fare[] = [
@@ -47,6 +50,9 @@ export const localFaresViaSister: Fare[] = [
 export const meetAndGreetPrice = 20;
 
 export const perMileRate = 3;
+
+/** "A, B and C" */
+export const listAnd = (items: string[]) => new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(items);
 
 export function fareFor(fares: Fare[], destination: string): number {
   const fare = fares.find((item) => item.destination === destination);

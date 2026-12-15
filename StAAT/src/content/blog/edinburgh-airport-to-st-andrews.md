@@ -12,7 +12,7 @@ The simplest option, especially with luggage or golf clubs. A driver collects yo
 
 With St Andrews Airport Transfer you get:
 
-- A fixed fare of £165 each way for the whole vehicle, confirmed when you book
+- A fixed price, not metered, from £155 each way for the whole vehicle. Get your exact quote on the booking form or by phone
 - About 1 hour 15 minutes to 1 hour 30 minutes on the road, depending on traffic
 - Flight tracking, so your driver knows when you have actually landed
 - Meet-and-greet in arrivals with a name board, for £20 extra
@@ -30,7 +30,7 @@ It's a good budget option if the timetable fits your flight. Check the latest ti
 
 St Andrews doesn't have its own railway station. The nearest is Leuchars, around six miles from the town.
 
-The University of St Andrews suggests going from the airport to Edinburgh Gateway station, a stop on the airport tram line, and catching a train to Leuchars from there. From Leuchars, Stagecoach bus 99 runs to St Andrews about every 10 minutes during the day and takes around 12 minutes, and there's a taxi rank at the station. A taxi from Leuchars to St Andrews with our sister company [Calvin Cab](https://calvincab.co.uk/fares/) is a fixed £20.
+The University of St Andrews suggests going from the airport to Edinburgh Gateway station, a stop on the airport tram line, and catching a train to Leuchars from there. From Leuchars, Stagecoach bus 99 runs to St Andrews about every 10 minutes during the day and takes around 12 minutes, and there's a taxi rank at the station. A taxi from Leuchars to St Andrews with our sister company [Calvin Cab](https://calvincab.co.uk/fares/) is from £20.
 
 ## Which should you choose?
 

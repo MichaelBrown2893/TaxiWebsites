@@ -57,8 +57,8 @@ const localBusiness = {
   ],
   makesOffer: [...airportFares, ...golfFares].map((fare) => ({
     '@type': 'Offer',
-    price: fare.price,
-    priceCurrency: 'GBP',
+    // Listed prices are the minimum; the exact fixed price is quoted on booking.
+    priceSpecification: { '@type': 'PriceSpecification', minPrice: fare.price, priceCurrency: 'GBP' },
     itemOffered: { '@type': 'TaxiService', name: `Transfer between St Andrews and ${fare.destination}` },
   })),
 };

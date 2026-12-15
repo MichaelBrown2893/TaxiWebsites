@@ -5,13 +5,14 @@ import PageHero from '../components/PageHero.astro';
 import FareTable from '../components/FareTable.astro';
 import Cta from '../components/Cta.astro';
 import CallPrompt from '../components/CallPrompt.astro';
+import PriceNote from '../components/PriceNote.astro';
 import studentsImage from '../assets/photos/students.jpg';
-import { airportFares } from '../data/business';
+import { airportFares, listAnd } from '../data/business';
 ---
 
 <Layout
   title="Student airport transfers, St Andrews"
-  description="Airport transfers for University of St Andrews students, to and from Edinburgh (£165) and Glasgow (£210). Room for all your luggage, booked ahead for term dates."
+  description={`Airport transfers for University of St Andrews students, to and from ${listAnd(airportFares.map((fare) => `${fare.destination.replace(" Airport", "")} (from £${fare.price})`))}. Room for all your luggage, booked ahead for term dates.`}
 >
   <PageHero
     eyebrow="Students"
@@ -43,9 +44,7 @@ import { airportFares } from '../data/business';
         <span class="icon-badge"><Plane size={22} /></span>
         <h2>Airport fares</h2>
         <FareTable fares={airportFares} caption="Airport fares, to or from St Andrews" />
-        <p class="note fares-note">
-          Fixed fares each way, for the whole vehicle, confirmed when you book.
-        </p>
+        <PriceNote class="fares-note" />
         <CallPrompt
           title="Flying from somewhere else?"
           text="Another airport, or a trip that isn't listed here? Give us a call and we'll give you a price."

@@ -1,7 +1,7 @@
 ---
 import JourneyPage from '../../components/JourneyPage.astro';
 import golfImage from '../../assets/photos/golf.jpg';
-import { fareFor, golfFares, golfIncluded, paymentSummary } from '../../data/business';
+import { business, fareFor, golfFares, golfIncluded, paymentSummary } from '../../data/business';
 
 const fare = fareFor(golfFares, 'Gleneagles');
 const journeyTime = 'About an hour';
@@ -9,7 +9,7 @@ const journeyTime = 'About an hour';
 const faqs = [
   {
     question: 'How much is a transfer from St Andrews to Gleneagles?',
-    answer: `A fixed £${fare} each way for the whole vehicle, confirmed when you book.`,
+    answer: `A fixed price, not metered, from £${fare} each way for the whole vehicle. The exact price depends on what you need: get your fixed quote on the booking form below, or call ${business.phone.display}.`,
   },
   {
     question: 'How long does it take?',
@@ -28,10 +28,10 @@ const faqs = [
 
 <JourneyPage
   metaTitle="Gleneagles golf transfer from St Andrews"
-  description={`Golf transfers from St Andrews to Gleneagles for a fixed £${fare}. Room for clubs, groups of up to 8.`}
+  description={`Golf transfers from St Andrews to Gleneagles at a fixed price from £${fare}. Room for clubs, groups of up to 8.`}
   eyebrow="Golf transfer"
   title="St Andrews to Gleneagles"
-  lead={`A golf transfer from St Andrews to Gleneagles for a fixed £${fare}, with room for your clubs.`}
+  lead={`A golf transfer from St Andrews to Gleneagles at a fixed price from £${fare}, with room for your clubs.`}
   image={golfImage}
   destination="Gleneagles"
   fare={fare}

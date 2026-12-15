@@ -6,6 +6,7 @@ import PageHero from './PageHero.astro';
 import EtoFrame from './EtoFrame.astro';
 import Cta from './Cta.astro';
 import { business, paymentSummary } from '../data/business';
+import PriceNote from './PriceNote.astro';
 
 type Faq = { question: string; answer: string };
 
@@ -44,7 +45,7 @@ const {
 } = Astro.props;
 
 const facts = [
-  { icon: Tag, label: 'Fixed fare, each way', value: `£${fare}` },
+  { icon: Tag, label: 'Fixed price, each way', value: `from £${fare}` },
   ...(journeyTime ? [{ icon: Clock, label: 'Journey time', value: journeyTime }] : []),
   { icon: Users, label: 'Passengers', value: 'Up to 8' },
 ];
@@ -55,7 +56,11 @@ const serviceSchema = {
   name: title,
   provider: { '@id': `${business.url}/#business` },
   areaServed: ['St Andrews', destination],
-  offers: { '@type': 'Offer', price: fare, priceCurrency: 'GBP' },
+  // The listed price is the minimum; the exact fixed price is quoted on booking.
+  offers: {
+    '@type': 'Offer',
+    priceSpecification: { '@type': 'PriceSpecification', minPrice: fare, priceCurrency: 'GBP' },
+  },
 };
 
 const breadcrumbSchema = parent
@@ -128,7 +133,8 @@ const faqSchema = {
         }
         <h2 class="included-heading card-subhead">Paying</h2>
         <p class="pay-line">{paymentSummary}</p>
-        <a class="btn btn-primary btn-lg fare-card-cta" href="#book">Book this transfer</a>
+        <a class="btn btn-primary btn-lg fare-card-cta" href="#book">Get your fixed quote</a>
+        <PriceNote bookHref="#book" class="card-price-note" />
       </aside>
     </div>
   </section>
@@ -207,5 +213,9 @@ const faqSchema = {
   .fare-card-cta {
     width: 100%;
     margin-top: 1.75rem;
+  }
+
+  .card-price-note {
+    margin: 0.9rem 0 0;
   }
 </style>

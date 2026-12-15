@@ -1,7 +1,7 @@
 ---
 import JourneyPage from '../components/JourneyPage.astro';
 import airportImage from '../assets/photos/airport.jpg';
-import { airportExtras, airportFares, airportIncluded, fareFor, meetAndGreetPrice, paymentSummary } from '../data/business';
+import { airportExtras, airportFares, airportIncluded, business, fareFor, meetAndGreetPrice, paymentSummary } from '../data/business';
 
 const fare = fareFor(airportFares, 'Glasgow Airport');
 const journeyTime = 'About 1 hr 45';
@@ -9,7 +9,7 @@ const journeyTime = 'About 1 hr 45';
 const faqs = [
   {
     question: 'How much is a transfer between Glasgow Airport and St Andrews?',
-    answer: `A fixed £${fare} each way for the whole vehicle, confirmed when you book. Meet-and-greet in arrivals is £${meetAndGreetPrice} extra.`,
+    answer: `A fixed price, not metered, from £${fare} each way for the whole vehicle. The exact price depends on what you need: get your fixed quote on the booking form below, or call ${business.phone.display}. Meet-and-greet in arrivals is £${meetAndGreetPrice} extra.`,
   },
   {
     question: 'How long does it take?',
@@ -37,10 +37,10 @@ const faqs = [
 
 <JourneyPage
   metaTitle="Glasgow Airport to St Andrews transfers, both ways"
-  description={`Pre-booked transfers between Glasgow Airport and St Andrews, both ways, for a fixed £${fare}. Flight tracking, meet-and-greet and room for golf clubs.`}
+  description={`Pre-booked transfers between Glasgow Airport and St Andrews, both ways, at a fixed price from £${fare}. Flight tracking, meet-and-greet and room for golf clubs.`}
   eyebrow="Airport transfer"
   title="Glasgow Airport to St Andrews, and back"
-  lead={`Arriving or flying home, a pre-booked transfer between Glasgow Airport and St Andrews for a fixed £${fare} each way. We track your flight, and there's room for golf clubs and luggage.`}
+  lead={`Arriving or flying home, a pre-booked transfer between Glasgow Airport and St Andrews at a fixed price from £${fare} each way. We track your flight, and there's room for golf clubs and luggage.`}
   image={airportImage}
   destination="Glasgow Airport"
   fare={fare}
