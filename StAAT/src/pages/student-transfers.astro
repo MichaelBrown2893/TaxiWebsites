@@ -4,6 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import FareTable from '../components/FareTable.astro';
 import Cta from '../components/Cta.astro';
+import CallPrompt from '../components/CallPrompt.astro';
 import studentsImage from '../assets/photos/students.jpg';
 import { airportFares, fareCoversWholeVehicle, farePerPerson, fareFor, fleet } from '../data/business';
 
@@ -34,8 +35,8 @@ const gbpPence = new Intl.NumberFormat('en-GB', { style: 'currency', currency: '
         <span class="icon-badge"><GraduationCap size={22} /></span>
         <h2>Book early for term dates</h2>
         <p>
-          We're busiest when the university opens and closes, so book ahead if you know your dates. We look after new
-          students arriving in St Andrews, luggage and all.
+          We're busiest when the university opens and closes, so book ahead if you know your dates. Whether it's your
+          first term or your last, we get you and your luggage between the airport and St Andrews, both ways.
         </p>
         <span class="icon-badge"><Users size={22} /></span>
         <h2>Share with friends</h2>
@@ -59,12 +60,12 @@ const gbpPence = new Intl.NumberFormat('en-GB', { style: 'currency', currency: '
             <div class="table-card">
               <table class="fare-table split-table">
                 <caption class="visually-hidden">
-                  Airport fares from St Andrews, and each person's share when friends split the fare
+                  Airport fares to or from St Andrews, and each person's share when friends split the fare
                 </caption>
                 <thead>
                   <tr>
-                    <th scope="col">From St Andrews to</th>
-                    <th scope="col">One‑way fare</th>
+                    <th scope="col">Between St Andrews and</th>
+                    <th scope="col">Fare each way</th>
                     <th scope="col">Each, if {groupSize} share</th>
                   </tr>
                 </thead>
@@ -80,12 +81,16 @@ const gbpPence = new Intl.NumberFormat('en-GB', { style: 'currency', currency: '
               </table>
             </div>
           ) : (
-            <FareTable fares={airportFares} caption="Airport fares from St Andrews" />
+            <FareTable fares={airportFares} caption="Airport fares, to or from St Andrews" />
           )
         }
         <p class="note fares-note">
-          Fixed one-way fares for the whole vehicle, confirmed when you book.{fareCoversWholeVehicle && ' Each share is the fare split equally.'}
+          Fixed fares each way, for the whole vehicle, confirmed when you book.{fareCoversWholeVehicle && ' Each share is the fare split equally.'}
         </p>
+        <CallPrompt
+          title="Flying from somewhere else?"
+          text="Another airport, or a trip that isn't listed here? Give us a call and we'll give you a price."
+        />
       </div>
     </div>
   </section>

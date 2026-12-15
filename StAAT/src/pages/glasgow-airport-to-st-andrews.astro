@@ -1,15 +1,15 @@
 ---
 import JourneyPage from '../components/JourneyPage.astro';
 import airportImage from '../assets/photos/airport.jpg';
-import { airportFares, airportIncluded, fareFor, meetAndGreetPrice, paymentMethods } from '../data/business';
+import { airportExtras, airportFares, airportIncluded, fareFor, meetAndGreetPrice, paymentSummary } from '../data/business';
 
 const fare = fareFor(airportFares, 'Glasgow Airport');
 const journeyTime = 'About 1 hr 45';
 
 const faqs = [
   {
-    question: 'How much is a transfer from Glasgow Airport to St Andrews?',
-    answer: `A fixed £${fare}, confirmed when you book.`,
+    question: 'How much is a transfer between Glasgow Airport and St Andrews?',
+    answer: `A fixed £${fare} each way for the whole vehicle, confirmed when you book. Meet-and-greet in arrivals is £${meetAndGreetPrice} extra.`,
   },
   {
     question: 'How long does it take?',
@@ -24,42 +24,46 @@ const faqs = [
     answer: `Yes. Meet-and-greet with a name board is £${meetAndGreetPrice} extra.`,
   },
   {
-    question: 'Can you take us to Glasgow Airport from St Andrews?',
-    answer: 'Yes. We collect from anywhere in St Andrews for departures too.',
+    question: 'How many people and bags can you take?',
+    answer:
+      "Up to 8 passengers in one of our Renault Trafics, or 4 in the MG5. Tell us about golf bags and large cases when you book, and we'll bring the luggage trailer if you need it.",
   },
   {
     question: 'How do I pay?',
-    answer: `${paymentMethods.join(', ')}.`,
+    answer: paymentSummary,
   },
 ];
 ---
 
 <JourneyPage
-  metaTitle="Glasgow Airport to St Andrews transfer"
-  description={`Pre-booked transfers between Glasgow Airport and St Andrews for a fixed £${fare}. Flight tracking, meet-and-greet and room for golf clubs.`}
+  metaTitle="Glasgow Airport to St Andrews transfers, both ways"
+  description={`Pre-booked transfers between Glasgow Airport and St Andrews, both ways, for a fixed £${fare}. Flight tracking, meet-and-greet and room for golf clubs.`}
   eyebrow="Airport transfer"
-  title="Glasgow Airport to St Andrews"
-  lead={`A pre-booked transfer between Glasgow Airport and St Andrews for a fixed £${fare}. We track your flight, and there's room for golf clubs and luggage.`}
+  title="Glasgow Airport to St Andrews, and back"
+  lead={`Arriving or flying home, a pre-booked transfer between Glasgow Airport and St Andrews for a fixed £${fare} each way. We track your flight, and there's room for golf clubs and luggage.`}
   image={airportImage}
   destination="Glasgow Airport"
   fare={fare}
   journeyTime={journeyTime}
   included={airportIncluded}
+  extras={airportExtras}
   faqs={faqs}
 >
-  <h2>Flying into Glasgow?</h2>
+  <h2>Landing at Glasgow</h2>
   <p>
     We cover the longer run between Glasgow Airport and St Andrews, door to door, in about 1 hour 45 minutes. No
-    changing trains or buses with your luggage: your driver takes you straight to your hotel, house or halls.
+    changing trains or buses with your luggage. We track your flight, so a delay doesn't leave you stranded, and with
+    meet-and-greet your driver waits in arrivals with a name board.
   </p>
+  <h2>Flying out of Glasgow</h2>
   <p>
-    Because we track your flight, a delay doesn't leave you stranded, and with meet-and-greet your driver waits in
-    arrivals with a name board.
+    We pick you up wherever you're staying in St Andrews and get you to departures in good time. Coming back too? Add
+    the return journey when you book.
   </p>
   <h2>Families and groups</h2>
   <p>
     Up to 8 of you travel together in one of our Renault Trafics, so a family or a group of friends needn't split up
-    for the long run east. Tell us how many cases and golf bags you have, and we'll bring the luggage trailer if you
-    need it.
+    for the long run across Scotland. Tell us how many cases and golf bags you have, and we'll bring the luggage
+    trailer if you need it.
   </p>
 </JourneyPage>

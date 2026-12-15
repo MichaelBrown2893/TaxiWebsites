@@ -12,7 +12,7 @@ The simplest option, especially with luggage or golf clubs. A driver collects yo
 
 With St Andrews Airport Transfer you get:
 
-- A fixed one-way fare of £165 for the whole vehicle, confirmed when you book
+- A fixed fare of £165 each way for the whole vehicle, confirmed when you book
 - About 1 hour 15 minutes to 1 hour 30 minutes on the road, depending on traffic
 - Flight tracking, so your driver knows when you have actually landed
 - Meet-and-greet in arrivals with a name board, for £20 extra

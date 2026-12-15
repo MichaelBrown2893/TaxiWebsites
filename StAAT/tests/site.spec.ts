@@ -218,3 +218,14 @@ test('side-by-side columns line up', async ({ page, isMobile }) => {
   }
   expect(problems).toEqual([]);
 });
+
+test('golf course pages are in the menu and link back to Golf transfers', async ({ page, isMobile }) => {
+  await page.goto('/golf-transfers/carnoustie/');
+  await page.locator('.page-hero').getByRole('link', { name: 'Golf transfers' }).click();
+  await expect(page).toHaveURL(/\/golf-transfers\/$/);
+
+  if (isMobile) await page.getByRole('button', { name: 'Menu' }).click();
+  else await page.locator('.has-sub > a').hover();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Gleneagles' }).click();
+  await expect(page).toHaveURL(/\/golf-transfers\/gleneagles\/$/);
+});

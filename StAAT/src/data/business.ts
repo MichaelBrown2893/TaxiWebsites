@@ -25,8 +25,8 @@ export const business = {
 
 export type Fare = { destination: string; price: number; href?: string };
 
-// Confirmed by the owner (Dec 2026): fares are one way, cover the whole vehicle, and cost the same whether the
-// MG5 or a Renault Trafic is sent. The only extra is meet-and-greet.
+// Confirmed by the owner (Dec 2026): fares are per journey (each way, not return), cover the whole vehicle, and cost
+// the same whether the MG5 or a Renault Trafic is sent. The only extra is meet-and-greet.
 // The student page splits fares per person because one fare covers the whole vehicle, up to 8 passengers.
 // If the 8-seater ever costs more, set this to false: the split disappears.
 export const fareCoversWholeVehicle = true;
@@ -63,17 +63,17 @@ export function fareFor(fares: Fare[], destination: string): number {
 
 export const airportIncluded = [
   'Flight tracking, so your driver knows when you land',
-  `Meet-and-greet with a name board, £${meetAndGreetPrice} extra`,
   'Room for golf clubs and luggage',
   'Luggage trailer for groups',
-  'Pay by card, cash, online or on account',
 ];
+
+/** Optional extras, shown apart from what's included. */
+export const airportExtras = [`Meet-and-greet in arrivals with a name board: £${meetAndGreetPrice}`];
 
 export const golfIncluded = [
   'Room for golf clubs',
   '8-seat Renault Trafics for groups',
   'Luggage trailer when you need more space',
-  'Pay by card, cash, online or on account',
 ];
 
 export const fleet = [
@@ -81,7 +81,11 @@ export const fleet = [
   { name: 'Renault Trafic', passengers: 8, count: 2 },
 ];
 
-export const paymentMethods = ['Cash', 'Card in the car', 'Online in advance', 'Invoice or account', 'Bank transfer'];
+export const paymentMethods = ['Cash', 'Card in the car', 'Online when you book', 'Bank transfer', 'Invoice, for business accounts'];
+
+/** One sentence for FAQs and fare cards. "Account" means a business that's set up to be invoiced, not a card account. */
+export const paymentSummary =
+  'Cash, card in the car, online when you book, or bank transfer. Businesses with an account can pay by invoice.';
 
 export const driverChecks = ['Fife Council licensed', 'PVG checked', 'Local knowledge', 'Regular vehicle inspections'];
 

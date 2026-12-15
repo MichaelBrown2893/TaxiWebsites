@@ -1,7 +1,7 @@
 ---
 import JourneyPage from '../../components/JourneyPage.astro';
 import golfImage from '../../assets/photos/golf.jpg';
-import { fareFor, golfFares, golfIncluded, paymentMethods } from '../../data/business';
+import { fareFor, golfFares, golfIncluded, paymentSummary } from '../../data/business';
 
 const fare = fareFor(golfFares, 'Gleneagles');
 const journeyTime = 'About an hour';
@@ -9,7 +9,7 @@ const journeyTime = 'About an hour';
 const faqs = [
   {
     question: 'How much is a transfer from St Andrews to Gleneagles?',
-    answer: `A fixed £${fare}, confirmed when you book.`,
+    answer: `A fixed £${fare} each way for the whole vehicle, confirmed when you book.`,
   },
   {
     question: 'How long does it take?',
@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     question: 'How do I pay?',
-    answer: `${paymentMethods.join(', ')}.`,
+    answer: paymentSummary,
   },
 ];
 ---
@@ -38,11 +38,12 @@ const faqs = [
   journeyTime={journeyTime}
   included={golfIncluded}
   faqs={faqs}
+  parent={{ href: '/golf-transfers/', label: 'Golf transfers' }}
 >
   <h2>St Andrews to Gleneagles, door to door</h2>
   <p>
     Gleneagles, in Perthshire, is about an hour from St Andrews. We collect you and your clubs from your hotel and
-    take you straight to the course.
+    take you straight to the course. Add the return journey when you book, and we'll bring you back after your round.
   </p>
   <h2>A day at Gleneagles with friends</h2>
   <p>

@@ -4,6 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import EtoFrame from '../../components/EtoFrame.astro';
 import Cta from '../../components/Cta.astro';
+import CallPrompt from '../../components/CallPrompt.astro';
 import golfImage from '../../assets/photos/golf.jpg';
 import { business, golfFares, perMileRate } from '../../data/business';
 
@@ -42,7 +43,7 @@ const faqSchema = {
   <PageHero
     eyebrow="Golf transfers"
     title="Golf transfers from St Andrews"
-    lead="Carnoustie, Gleneagles and Scotland's great courses, with room for your clubs. Fixed fares, booked ahead."
+    lead="Carnoustie, Gleneagles and Scotland's great courses, there and back, with room for your clubs. Fixed fares, booked ahead."
     image={golfImage}
   >
     <Cta onDark bookHref="#book" />
@@ -78,6 +79,10 @@ const faqSchema = {
           </p>
         </div>
       </div>
+      <CallPrompt
+        title="Playing somewhere else?"
+        text="We take golfers to courses all over Scotland, not just the ones listed here. Give us a call and we'll give you a price."
+      />
     </div>
   </section>
 
@@ -87,7 +92,7 @@ const faqSchema = {
         <span class="icon-badge"><Luggage size={22} /></span>
         <h3>Groups and clubs</h3>
         <p>
-          Travelling as a four-ball or a bigger group? Our 8-seat Renault Trafics take golfers and their clubs, with a
+          Travelling as a group of four or more? Our 8-seat Renault Trafics take golfers and their clubs, with a
           luggage trailer when you need the extra space.
         </p>
       </div>

@@ -16,9 +16,9 @@ import {
 
 <Layout
   title="Fares"
-  description="Fixed transfer fares from St Andrews: Edinburgh Airport £165, Glasgow Airport £210, Carnoustie £80, Gleneagles £150."
+  description="Fixed transfer fares to and from St Andrews: Edinburgh Airport £165, Glasgow Airport £210, Carnoustie £80, Gleneagles £150."
 >
-  <PageHero eyebrow="Fares" title="Fixed fares" lead="Fixed one-way fares from St Andrews for the whole vehicle, the same whichever car we send, confirmed when you book.">
+  <PageHero eyebrow="Fares" title="Fixed fares" lead="Fixed fares to or from St Andrews, each way, for the whole vehicle. The same whichever car we send, and confirmed when you book.">
     <Cta onDark />
   </PageHero>
 
@@ -26,12 +26,12 @@ import {
     <div class="container grid grid-2">
       <div>
         <h2>Airports</h2>
-        <FareTable fares={airportFares} caption="Airport fares from St Andrews" />
+        <FareTable fares={airportFares} caption="Airport fares, to or from St Andrews" />
         <p class="note table-note">Meet-and-greet at arrivals with a name board is £{meetAndGreetPrice} extra.</p>
       </div>
       <div>
         <h2>Golf</h2>
-        <FareTable fares={golfFares} caption="Golf transfer fares from St Andrews" />
+        <FareTable fares={golfFares} caption="Golf transfer fares, to or from St Andrews" />
         <p class="note table-note">Other journeys are around £{perMileRate} a mile.</p>
       </div>
     </div>
@@ -41,7 +41,7 @@ import {
     <div class="container grid grid-2">
       <div>
         <h2>Local journeys</h2>
-        <FareTable fares={localFaresViaSister} caption="Local fares from St Andrews" />
+        <FareTable fares={localFaresViaSister} caption="Local fares around St Andrews" />
         <p class="note table-note">
           Local runs are handled by our sister company, <a href={business.sister.url}>{business.sister.name}</a>.
         </p>

@@ -1,14 +1,14 @@
 ---
 import JourneyPage from '../../components/JourneyPage.astro';
 import golfImage from '../../assets/photos/golf.jpg';
-import { fareFor, golfFares, golfIncluded, paymentMethods } from '../../data/business';
+import { fareFor, golfFares, golfIncluded, paymentSummary } from '../../data/business';
 
 const fare = fareFor(golfFares, 'Carnoustie');
 
 const faqs = [
   {
     question: 'How much is a transfer from St Andrews to Carnoustie?',
-    answer: `A fixed £${fare}, confirmed when you book.`,
+    answer: `A fixed £${fare} each way for the whole vehicle, confirmed when you book.`,
   },
   {
     question: 'How long does it take?',
@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     question: 'How do I pay?',
-    answer: `${paymentMethods.join(', ')}.`,
+    answer: paymentSummary,
   },
 ];
 ---
@@ -37,15 +37,17 @@ const faqs = [
   journeyTime="Under an hour"
   included={golfIncluded}
   faqs={faqs}
+  parent={{ href: '/golf-transfers/', label: 'Golf transfers' }}
 >
   <h2>Across the Tay to Carnoustie</h2>
   <p>
     Carnoustie Golf Links, in Angus, is under an hour from St Andrews. We collect you and your clubs from your hotel
-    and take you straight to the course.
+    and take you straight to the course. Add the return journey when you book, and we'll bring you back after your
+    round.
   </p>
-  <h2>Bringing a four-ball?</h2>
+  <h2>Playing as a group?</h2>
   <p>
-    Tell us how many golfers and bags when you book. A four-ball and their clubs fit in one 8-seat Renault Trafic, and
-    a luggage trailer adds space for a bigger group heading to the links together.
+    Tell us how many golfers and bags when you book. Four golfers and their clubs fit easily in one 8-seat Renault
+    Trafic, and a luggage trailer adds space for a bigger group heading to the links together.
   </p>
 </JourneyPage>

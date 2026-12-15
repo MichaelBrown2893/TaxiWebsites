@@ -16,6 +16,7 @@ import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import EtoFrame from '../components/EtoFrame.astro';
 import FareTable from '../components/FareTable.astro';
+import CallPrompt from '../components/CallPrompt.astro';
 import Cta from '../components/Cta.astro';
 import heroImage from '../assets/photos/hero.jpg';
 import airportImage from '../assets/photos/airport.jpg';
@@ -94,13 +95,13 @@ const posts = (await getCollection('blog'))
 
 <Layout
   title="St Andrews Airport Transfer | Airport and golf transfers"
-  description="Pre-booked transfers from St Andrews to Edinburgh Airport (£165), Glasgow Airport (£210) and golf courses including Carnoustie and Gleneagles. Fixed fares, flight tracking."
+  description="Pre-booked transfers between St Andrews and Edinburgh Airport (£165), Glasgow Airport (£210) and golf courses including Carnoustie and Gleneagles, both ways. Fixed fares, flight tracking."
 >
   <PageHero
     home
     eyebrow="St Andrews · Edinburgh · Glasgow"
-    title="Airport and golf transfers from St Andrews"
-    lead="Pre-booked transfers to Edinburgh and Glasgow airports and Scotland's great golf courses. Fixed fares, flight tracking and room for your clubs."
+    title="Airport and golf transfers to and from St Andrews"
+    lead="Pre-booked transfers between St Andrews, Edinburgh and Glasgow airports and Scotland's great golf courses, in either direction. Fixed fares, flight tracking and room for your clubs."
     image={heroImage}
   >
     <Cta onDark bookHref="#book" />
@@ -190,13 +191,13 @@ const posts = (await getCollection('blog'))
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Fares</p>
-        <h2>Fixed fares from St Andrews</h2>
-        <p>No surprises. Prices are one way, for the whole vehicle, and confirmed when you book.</p>
+        <h2>Fixed fares, either direction</h2>
+        <p>No surprises. Each fare is per journey, for the whole vehicle, and confirmed when you book.</p>
       </div>
       <div class="grid grid-2">
         <div>
           <h3>Airports and golf</h3>
-          <FareTable fares={[...airportFares, ...golfFares]} caption="Airport and golf fares from St Andrews" />
+          <FareTable fares={[...airportFares, ...golfFares]} caption="Airport and golf fares, to or from St Andrews" />
           <p class="note fares-note">
             Meet-and-greet is £{meetAndGreetPrice} extra. Other journeys are around £{perMileRate} a mile.{' '}
             <a href="/fares/">See all fares</a>.
@@ -204,7 +205,7 @@ const posts = (await getCollection('blog'))
         </div>
         <div>
           <h3>Just going across town?</h3>
-          <FareTable fares={localFaresViaSister} caption={`Local fares from St Andrews with ${business.sister.name}`} />
+          <FareTable fares={localFaresViaSister} caption={`Local fares around St Andrews with ${business.sister.name}`} />
           <p class="note fares-note">
             Local journeys are run by our sister company, {business.sister.name}. Same drivers, same vehicles.
           </p>
@@ -213,6 +214,7 @@ const posts = (await getCollection('blog'))
           </a>
         </div>
       </div>
+      <CallPrompt />
     </div>
   </section>
 

@@ -2,7 +2,7 @@
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { Image, getImage } from 'astro:assets';
-import { Menu, X } from '@lucide/astro';
+import { ChevronDown, Menu, X } from '@lucide/astro';
 import emblem from '../assets/emblem.png';
 import logoFull from '../assets/logo-full.png';
 import vans from '../assets/vans.jpg';
@@ -65,10 +65,18 @@ const localBusiness = {
 
 const jsonLd = JSON.stringify([localBusiness, ...schema]).replace(/</g, '\\u003c');
 
-const nav = [
+type NavItem = { href: string; label: string; children?: NavItem[] };
+
+const nav: NavItem[] = [
   { href: '/edinburgh-airport-to-st-andrews/', label: 'Edinburgh Airport' },
   { href: '/glasgow-airport-to-st-andrews/', label: 'Glasgow Airport' },
-  { href: '/golf-transfers/', label: 'Golf' },
+  {
+    href: '/golf-transfers/',
+    label: 'Golf',
+    children: golfFares
+      .filter((fare) => fare.href)
+      .map((fare) => ({ href: fare.href as string, label: fare.destination })),
+  },
   { href: '/student-transfers/', label: 'Students' },
   { href: '/contracts/', label: 'Contracts' },
   { href: '/fares/', label: 'Fares' },
@@ -122,10 +130,22 @@ const { street, locality, region, postcode } = business.address;
           <ul class="nav-list">
             {
               nav.map((item) => (
-                <li>
+                <li class:list={{ 'has-sub': item.children }}>
                   <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
                     {item.label}
+                    {item.children && <ChevronDown size={14} class="sub-caret" aria-hidden="true" />}
                   </a>
+                  {item.children && (
+                    <ul class="sub-list" aria-label={`${item.label} transfers`}>
+                      {item.children.map((child) => (
+                        <li>
+                          <a href={child.href} aria-current={path === child.href ? 'page' : undefined}>
+                            {child.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))
             }
@@ -143,7 +163,7 @@ const { street, locality, region, postcode } = business.address;
       <div class="container footer-grid">
         <div>
           <p class="footer-name">{business.name}</p>
-          <p>Airport and golf transfers from St Andrews.</p>
+          <p>Airport and golf transfers to and from St Andrews.</p>
           <p class="footer-contact">
             <a href={business.phone.href}>{business.phone.display}</a>
             <a href={business.landline.href}>{business.landline.display}</a>
@@ -289,6 +309,59 @@ const { street, locality, region, postcode } = business.address;
   .nav-list a[aria-current='page'] {
     border-bottom-color: var(--accent);
     color: var(--brand-deep);
+  }
+
+  /* Golf has its course pages in a dropdown: opens on hover, and on keyboard focus so Tab reaches them. */
+  .has-sub {
+    position: relative;
+  }
+
+  .has-sub > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .sub-caret {
+    transition: transform 0.15s;
+  }
+
+  .sub-list {
+    position: absolute;
+    top: 100%;
+    left: -0.9rem;
+    z-index: 60;
+    display: none;
+    min-width: 12rem;
+    margin: 0;
+    padding: 0.4rem 0;
+    list-style: none;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .has-sub:hover .sub-list,
+  .has-sub:focus-within .sub-list {
+    display: block;
+  }
+
+  .has-sub:hover .sub-caret,
+  .has-sub:focus-within .sub-caret {
+    transform: rotate(180deg);
+  }
+
+  .nav-list .sub-list a {
+    padding: 0.5rem 0.9rem;
+    border-bottom: 0;
+    font-weight: 500;
+  }
+
+  .nav-list .sub-list a:hover,
+  .nav-list .sub-list a[aria-current='page'] {
+    background: var(--surface);
+    box-shadow: inset 3px 0 0 var(--accent);
   }
 
   .site-footer {
@@ -459,13 +532,42 @@ const { street, locality, region, postcode } = business.address;
       border-bottom: 1px solid var(--line);
     }
 
-    :global(.js) .nav-list li:last-child a {
+    :global(.js) .nav-list > li:last-child > a {
       border-bottom-color: transparent;
     }
 
     :global(.js) .nav-list a[aria-current='page'] {
       border-bottom-color: var(--line);
       box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    /* In the folded phone menu the golf courses sit indented under Golf, always visible. */
+    :global(.js) .sub-list {
+      position: static;
+      display: block;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    :global(.js) .nav-list .sub-list a {
+      padding: 0.65rem 0.75rem 0.65rem 2rem;
+      border-bottom: 1px solid var(--line);
+      font-weight: 500;
+    }
+
+    :global(.js) .nav-list .sub-list a:hover {
+      background: none;
+    }
+
+    :global(.js) .sub-caret {
+      display: none;
+    }
+
+    :global(.js) .has-sub > a {
+      display: flex;
     }
   }
 </style>

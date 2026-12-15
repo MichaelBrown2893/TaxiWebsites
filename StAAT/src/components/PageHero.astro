@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { ArrowLeft } from '@lucide/astro';
 
 interface Props {
   title: string;
@@ -10,9 +11,11 @@ interface Props {
   /** CSS object-position for the banner crop, e.g. '50% 12%' to keep a face in frame. Defaults to the centre. */
   imagePosition?: string;
   home?: boolean;
+  /** A link back to the parent page, e.g. a golf course page back to Golf transfers. */
+  back?: { href: string; label: string };
 }
 
-const { title, eyebrow, lead, image, imagePosition, home = false } = Astro.props;
+const { title, eyebrow, lead, image, imagePosition, home = false, back } = Astro.props;
 ---
 
 <section class:list={['page-hero', { 'has-image': image, 'page-hero-home': home }]}>
@@ -31,6 +34,16 @@ const { title, eyebrow, lead, image, imagePosition, home = false } = Astro.props
     )
   }
   <div class="container">
+    {
+      back && (
+        <p class="hero-back">
+          <a href={back.href}>
+            <ArrowLeft size={16} />
+            {back.label}
+          </a>
+        </p>
+      )
+    }
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1>{title}</h1>
     {lead && <p class="lead">{lead}</p>}

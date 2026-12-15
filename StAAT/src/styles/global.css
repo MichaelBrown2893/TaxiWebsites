@@ -530,6 +530,25 @@ p {
   color: var(--accent);
 }
 
+.hero-back {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.hero-back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #e3e6ee;
+  text-decoration: none;
+}
+
+.hero-back a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
 .page-hero-home {
   display: flex;
   align-items: center;
