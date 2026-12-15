@@ -60,3 +60,6 @@ ErrorDocument 404 /404.html
     Header always set X-VC-TTL "600"
   </Else>
 </IfModule>
+
+# Web app manifest (Android home-screen icon).
+AddType application/manifest+json .webmanifest
