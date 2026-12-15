@@ -4,7 +4,6 @@ const pages = [
   '/',
   '/edinburgh-airport-to-st-andrews/',
   '/glasgow-airport-to-st-andrews/',
-  '/aberdeen-airport-to-st-andrews/',
   '/golf-transfers/',
   '/golf-transfers/carnoustie/',
   '/golf-transfers/gleneagles/',
