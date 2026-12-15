@@ -12,6 +12,7 @@
     "test": "playwright test",
     "test:prices": "node --test scripts/prices.test.mjs",
     "deploy:staging": "scripts/deploy-staging.sh",
+    "deploy:live": "scripts/deploy-live.sh",
     "prices": "node --env-file-if-exists=.env.staging scripts/prices.mjs",
     "astro": "astro"
   },
