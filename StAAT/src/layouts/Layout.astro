@@ -68,8 +68,9 @@ const jsonLd = JSON.stringify([localBusiness, ...schema]).replace(/</g, '\\u003c
 type NavItem = { href: string; label: string; children?: NavItem[] };
 
 const nav: NavItem[] = [
-  { href: '/edinburgh-airport-to-st-andrews/', label: 'Edinburgh Airport' },
-  { href: '/glasgow-airport-to-st-andrews/', label: 'Glasgow Airport' },
+  { href: '/edinburgh-airport-to-st-andrews/', label: 'Edinburgh' },
+  { href: '/glasgow-airport-to-st-andrews/', label: 'Glasgow' },
+  { href: '/aberdeen-airport-to-st-andrews/', label: 'Aberdeen' },
   {
     href: '/golf-transfers/',
     label: 'Golf',
@@ -176,6 +177,7 @@ const { street, locality, region, postcode } = business.address;
           <ul class="footer-links">
             <li><a href="/edinburgh-airport-to-st-andrews/">Edinburgh Airport</a></li>
             <li><a href="/glasgow-airport-to-st-andrews/">Glasgow Airport</a></li>
+            <li><a href="/aberdeen-airport-to-st-andrews/">Aberdeen Airport</a></li>
             <li><a href="/golf-transfers/">Golf transfers</a></li>
             <li><a href="/student-transfers/">Student transfers</a></li>
             <li><a href="/contracts/">Contracts and accounts</a></li>

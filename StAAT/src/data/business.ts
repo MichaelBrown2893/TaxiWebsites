@@ -33,7 +33,7 @@ export type Fare = { destination: string; price: number; href?: string };
 export const airportFares: Fare[] = [
   { destination: 'Edinburgh Airport', price: 155, href: '/edinburgh-airport-to-st-andrews/' },
   { destination: 'Glasgow Airport', price: 200, href: '/glasgow-airport-to-st-andrews/' },
-  { destination: 'Aberdeen Airport', price: 265 },
+  { destination: 'Aberdeen Airport', price: 265, href: '/aberdeen-airport-to-st-andrews/' },
 ];
 
 export const golfFares: Fare[] = [

@@ -4,6 +4,7 @@ const pages = [
   '/',
   '/edinburgh-airport-to-st-andrews/',
   '/glasgow-airport-to-st-andrews/',
+  '/aberdeen-airport-to-st-andrews/',
   '/golf-transfers/',
   '/golf-transfers/carnoustie/',
   '/golf-transfers/gleneagles/',
@@ -228,4 +229,19 @@ test('golf course pages are in the menu and link back to Golf transfers', async 
   else await page.locator('.has-sub > a').hover();
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Gleneagles' }).click();
   await expect(page).toHaveURL(/\/golf-transfers\/gleneagles\/$/);
+});
+
+test('the menu never runs into the logo', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'desktop only');
+  // 1153px is just above the 72rem point where the menu wraps under the logo.
+  for (const width of [1153, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    const gap = await page.evaluate(
+      () =>
+        document.querySelector('.nav-list a')!.getBoundingClientRect().left -
+        document.querySelector('.brand')!.getBoundingClientRect().right,
+    );
+    expect(gap, `menu overlaps the logo at ${width}px`).toBeGreaterThan(16);
+  }
 });
