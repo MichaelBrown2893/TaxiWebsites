@@ -1,19 +1,46 @@
 {
   "_note": "Written by scripts/prices.mjs from the owner's Google Sheet. Don't edit by hand: change the Sheet, or run npm run prices.",
   "airport": [
-    { "destination": "Edinburgh Airport", "price": 155 },
-    { "destination": "Glasgow Airport", "price": 200 },
-    { "destination": "Aberdeen Airport", "price": 265 },
-    { "destination": "Dundee Airport", "price": 50 }
+    {
+      "destination": "Edinburgh Airport",
+      "price": 165
+    },
+    {
+      "destination": "Glasgow Airport",
+      "price": 210
+    },
+    {
+      "destination": "Aberdeen Airport",
+      "price": 180
+    },
+    {
+      "destination": "Dundee Airport",
+      "price": 50
+    }
   ],
   "golf": [
-    { "destination": "Carnoustie", "price": 80 },
-    { "destination": "Gleneagles", "price": 169 }
+    {
+      "destination": "Carnoustie",
+      "price": 80
+    },
+    {
+      "destination": "Gleneagles",
+      "price": 169
+    }
   ],
   "local": [
-    { "destination": "Leuchars", "price": 20 },
-    { "destination": "Kingsbarns", "price": 30 },
-    { "destination": "Dundee", "price": 40 }
+    {
+      "destination": "Leuchars",
+      "price": 20
+    },
+    {
+      "destination": "Kingsbarns",
+      "price": 30
+    },
+    {
+      "destination": "Dundee",
+      "price": 40
+    }
   ],
   "meetAndGreet": 20,
   "perMile": 3
