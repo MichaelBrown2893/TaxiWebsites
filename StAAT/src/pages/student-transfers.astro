@@ -1,5 +1,5 @@
 ---
-import { GraduationCap, Plane } from '@lucide/astro';
+import { GraduationCap, Luggage, Plane } from '@lucide/astro';
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import FareTable from '../components/FareTable.astro';
@@ -32,6 +32,12 @@ import { airportFares } from '../data/business';
           We're busiest when the university opens and closes, so book ahead if you know your dates. Whether it's your
           first term or your last, we get you and your luggage between the airport and St Andrews, both ways.
         </p>
+        <span class="icon-badge"><Luggage size={22} /></span>
+        <h2>Room for all your luggage</h2>
+        <p>
+          Bringing a term's worth of bags? Our 8‑seat Renault Trafics have plenty of space, and we'll bring the luggage
+          trailer if you need more. Just tell us what you're bringing when you book.
+        </p>
       </div>
       <div class="prose">
         <span class="icon-badge"><Plane size={22} /></span>
@@ -50,10 +56,6 @@ import { airportFares } from '../data/business';
 </Layout>
 
 <style>
-  .prose .icon-badge:not(:first-child) {
-    margin-top: 1.5rem;
-  }
-
   .fares-note {
     margin-top: 0.9rem;
   }
