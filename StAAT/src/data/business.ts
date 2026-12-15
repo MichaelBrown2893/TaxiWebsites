@@ -33,8 +33,9 @@ export type Fare = { destination: string; price: number; href?: string };
 export const airportFares: Fare[] = [
   { destination: 'Edinburgh Airport', price: 155, href: '/edinburgh-airport-to-st-andrews/' },
   { destination: 'Glasgow Airport', price: 200, href: '/glasgow-airport-to-st-andrews/' },
-  // No page of its own (owner's decision): listed in the fare tables only.
+  // Aberdeen and Dundee have no pages of their own (owner's decision): listed in the fare tables only.
   { destination: 'Aberdeen Airport', price: 265 },
+  { destination: 'Dundee Airport', price: 50 },
 ];
 
 export const golfFares: Fare[] = [

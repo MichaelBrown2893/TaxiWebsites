@@ -34,6 +34,8 @@ import {
   perMileRate,
 } from '../data/business';
 
+const airportNames = airportFares.map((fare) => fare.destination.replace(' Airport', ''));
+
 const trust = [
   { icon: ShieldCheck, label: 'Fife Council licensed' },
   { icon: Tag, label: 'Fixed prices, not metered' },
@@ -49,7 +51,7 @@ const steps = [
 const services = [
   {
     title: 'Airport transfers',
-    text: 'Edinburgh, Glasgow and Aberdeen airports, with flight tracking and meet-and-greet in arrivals.',
+    text: `${listAnd(airportNames)} airports, with flight tracking and meet-and-greet in arrivals.`,
     image: airportImage,
     links: airportFares.map((fare) => ({ href: fare.href ?? '/fares/', label: `${fare.destination} from £${fare.price}` })),
   },
@@ -101,9 +103,9 @@ const posts = (await getCollection('blog'))
 >
   <PageHero
     home
-    eyebrow="St Andrews · Edinburgh · Glasgow · Aberdeen"
+    eyebrow={['St Andrews', ...airportNames].join(' · ')}
     title="Airport and golf transfers to and from St Andrews"
-    lead="Pre-booked transfers between St Andrews, Edinburgh, Glasgow and Aberdeen airports and Scotland's great golf courses, in either direction. Fixed prices, flight tracking and room for your clubs."
+    lead={`Pre-booked transfers between St Andrews, ${listAnd(airportNames)} airports and Scotland's great golf courses, in either direction. Fixed prices, flight tracking and room for your clubs.`}
     image={heroImage}
   >
     <Cta onDark bookHref="#book" />
