@@ -40,6 +40,7 @@ The stock photos in `src/assets/photos/` are free for commercial use, with no at
 | --- | --- | --- | --- |
 | `hero.jpg` | Hamilton Grand and the St Andrews skyline from the dunes | Ryan Caven | [Unsplash](https://unsplash.com/photos/uFqaP53iuDI) |
 | `airport.jpg` | A plane coming in to land against a blue sky | John McArthur | [Unsplash](https://unsplash.com/photos/8KLLgqHMAv4) |
+| `airport-dusk.jpg` | A plane landing on a runway at dusk (mirrored, so the plane sits clear of the heading). Glasgow page banner | carmen dominguez | [Unsplash](https://unsplash.com/photos/7qEMRr_LDaA) |
 | `golf.jpg` | A green on the St Andrews links | Ryan Caven | [Unsplash](https://unsplash.com/photos/YflWkIZqRfM) |
 | `students.jpg` | Packing a suitcase | Neakasa | [Unsplash](https://unsplash.com/photos/Ufkl-tWch_A) |
 | `contracts.jpg` | The R&A clubhouse clock | Ryan Caven | [Unsplash](https://unsplash.com/photos/DM5cgYc9nIY) |

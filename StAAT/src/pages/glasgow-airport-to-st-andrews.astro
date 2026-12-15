@@ -1,6 +1,7 @@
 ---
 import JourneyPage from '../components/JourneyPage.astro';
-import airportImage from '../assets/photos/airport.jpg';
+// Its own banner, so it doesn't look the same as the Edinburgh page.
+import airportImage from '../assets/photos/airport-dusk.jpg';
 import { airportExtras, airportFares, airportIncluded, business, fareFor, meetAndGreetPrice, paymentSummary } from '../data/business';
 
 const fare = fareFor(airportFares, 'Glasgow Airport');
@@ -42,6 +43,7 @@ const faqs = [
   title="Glasgow Airport to St Andrews, and back"
   lead={`Arriving or flying home, a pre-booked transfer between Glasgow Airport and St Andrews at a fixed price from £${fare} each way. We track your flight, and there's room for golf clubs and luggage.`}
   image={airportImage}
+  imagePosition="50% 62%"
   destination="Glasgow Airport"
   fare={fare}
   journeyTime={journeyTime}

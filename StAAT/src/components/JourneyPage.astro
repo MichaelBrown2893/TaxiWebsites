@@ -17,6 +17,8 @@ interface Props {
   title: string;
   lead: string;
   image: ImageMetadata;
+  /** CSS object-position for the banner crop, passed to PageHero. */
+  imagePosition?: string;
   destination: string;
   fare: number;
   journeyTime?: string;
@@ -35,6 +37,7 @@ const {
   title,
   lead,
   image,
+  imagePosition,
   destination,
   fare,
   journeyTime,
@@ -89,7 +92,7 @@ const faqSchema = {
 ---
 
 <Layout title={metaTitle} description={description} schema={[serviceSchema, faqSchema, ...breadcrumbSchema]}>
-  <PageHero eyebrow={eyebrow} title={title} lead={lead} image={image} back={parent}>
+  <PageHero eyebrow={eyebrow} title={title} lead={lead} image={image} imagePosition={imagePosition} back={parent}>
     <Cta onDark bookHref="#book" />
   </PageHero>
 
