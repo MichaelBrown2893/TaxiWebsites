@@ -5,18 +5,22 @@ import fs from 'node:fs';
 import { parseCsv, parseAmount, readSheet, compare, namesUsedInContent } from './prices.mjs';
 
 const template = fs.readFileSync(new URL('./prices-sheet-template.csv', import.meta.url), 'utf8');
-const current = JSON.parse(fs.readFileSync(new URL('../src/data/prices.json', import.meta.url), 'utf8'));
 const farePages = JSON.parse(fs.readFileSync(new URL('../src/data/fare-pages.json', import.meta.url), 'utf8'));
 const opts = { farePages, contentNames: namesUsedInContent() };
 const read = (csv) => readSheet(parseCsv(csv), opts);
 const withRow = (from, to) => template.replace(from, to);
+// The template is the starting point; the saved prices.json follows the owner's Sheet, so tests don't use it.
+const base = read(template).prices;
 
-test('the template matches the live prices exactly', () => {
+test('the template reads cleanly into every section', () => {
   const { prices, errors } = read(template);
   assert.deepEqual(errors, []);
-  const { _note, ...live } = current;
-  assert.deepEqual(prices, live);
-  assert.deepEqual(compare(current, prices).lines, []);
+  assert.equal(prices.airport.find((f) => f.destination === 'Edinburgh Airport').price, 155);
+  assert.deepEqual(prices.golf.map((f) => f.destination), ['Carnoustie', 'Gleneagles']);
+  assert.equal(prices.local.length, 3);
+  assert.equal(prices.meetAndGreet, 20);
+  assert.equal(prices.perMile, 3);
+  assert.deepEqual(compare(base, prices).lines, []);
 });
 
 test('CSV quoting, pound signs and pence', () => {
@@ -30,18 +34,18 @@ test('CSV quoting, pound signs and pence', () => {
 
 test('a changed price is reported', () => {
   const { prices } = read(withRow('Edinburgh Airport,155', 'Edinburgh Airport,£160'));
-  assert.deepEqual(compare(current, prices), { lines: ['Edinburgh Airport: £155 → £160'], big: [] });
+  assert.deepEqual(compare(base, prices), { lines: ['Edinburgh Airport: £155 → £160'], big: [] });
 });
 
 test('a likely typo (more than half up or down) is flagged as big', () => {
   const { prices } = read(withRow('Edinburgh Airport,155', 'Edinburgh Airport,15'));
-  assert.deepEqual(compare(current, prices).big, ['Edinburgh Airport: £155 → £15']);
+  assert.deepEqual(compare(base, prices).big, ['Edinburgh Airport: £155 → £15']);
 });
 
 test('new rows are added; rows without pages can go', () => {
   const { prices, errors } = read(withRow('Airport,Dundee Airport,50,', 'Airport,Prestwick Airport,240,'));
   assert.deepEqual(errors, []);
-  assert.deepEqual(compare(current, prices).lines, ['Added Prestwick Airport: £240', 'Removed Dundee Airport']);
+  assert.deepEqual(compare(base, prices).lines, ['Added Prestwick Airport: £240', 'Removed Dundee Airport']);
 });
 
 test('problems are explained and stop the update', () => {
