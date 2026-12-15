@@ -3,9 +3,11 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^standrewsairporttransfer\.co\.uk$ [NC]
 RewriteRule ^(.*)$ https://www.standrewsairporttransfer.co.uk/$1 [R=301,L]
 
+# Switch to HTTPS on whatever address was asked for, so a staging subdomain stays on staging.
+# (The bare domain is already sent to www by the rule above.)
 RewriteCond %{HTTPS} off
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
-RewriteRule ^(.*)$ https://www.standrewsairporttransfer.co.uk/$1 [R=301,L]
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
 # Old WordPress URLs
 RewriteRule ^st-andrews-to-edinburgh-airport/?$ /edinburgh-airport-to-st-andrews/ [R=301,L]
