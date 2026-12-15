@@ -1,11 +1,13 @@
 name: StAAT prices
 
 # Checks the owner's price Sheet every 30 minutes (see StAAT/scripts/prices.mjs). If a price changed and the
-# Sheet passes every check, it tests the site, uploads it, and commits the new StAAT/src/data/prices.json.
+# Sheet passes every check, it tests the site, uploads it to the live site and then staging, and commits the new
+# StAAT/src/data/prices.json.
 # A problem in the Sheet fails the run without touching the site; the run's summary says what to fix.
 #
 # Secrets (Settings → Secrets and variables → Actions):
-#   STAAT_STAGING_ENV     the lines of StAAT/.env.staging, including PRICES_CSV_URL (not STAGING_CONTROL)
+#   STAAT_STAGING_ENV     the lines of StAAT/.env.staging, including LIVE_DIR, LIVE_URL and PRICES_CSV_URL
+#                         (not STAGING_CONTROL)
 #   STAAT_KNOWN_HOSTS     the server's host key line, from: ssh-keygen -F <ssh host>
 #   STAAT_SSH_KEY         a deploy key whose public half is in the server's ~/.ssh/authorized_keys
 #   STAAT_SFTP_PASSWORD   only if there's no key: the SFTP password, used through sshpass
@@ -93,7 +95,9 @@ jobs:
           else
             echo "Neither STAAT_SSH_KEY nor STAAT_SFTP_PASSWORD is set."; exit 1
           fi
-          npm run deploy:staging
+          npm run deploy:live
+          # Staging is only a preview, so a failure there doesn't hold back the saved prices.
+          npm run deploy:staging || echo "::warning::Live is updated, but the staging upload failed."
 
       - name: Save the new prices
         if: steps.prices.outputs.changed == 'true'
