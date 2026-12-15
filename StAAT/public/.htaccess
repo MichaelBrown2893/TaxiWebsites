@@ -4,6 +4,7 @@ RewriteCond %{HTTP_HOST} ^standrewsairporttransfer\.co\.uk$ [NC]
 RewriteRule ^(.*)$ https://www.standrewsairporttransfer.co.uk/$1 [R=301,L]
 
 RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^(.*)$ https://www.standrewsairporttransfer.co.uk/$1 [R=301,L]
 
 # Old WordPress URLs

@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Flag, Luggage, Map } from '@lucide/astro';
+import { ArrowRight, Flag, Luggage, Map, MapPin } from '@lucide/astro';
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import EtoFrame from '../../components/EtoFrame.astro';
@@ -92,6 +92,7 @@ const faqSchema = {
         </p>
       </div>
       <div class="callout">
+        <span class="icon-badge"><MapPin size={22} /></span>
         <h3>Playing in St Andrews?</h3>
         <p>
           Hotel to the Old Course, Kingsbarns and the other St Andrews courses is handled by our sister company,{' '}
@@ -101,7 +102,7 @@ const faqSchema = {
     </div>
   </section>
 
-  <section id="book" class="section golf-book">
+  <section class="section">
     <div class="container grid grid-2">
       <div class="faq">
         <h2>Questions</h2>
@@ -114,7 +115,7 @@ const faqSchema = {
           ))
         }
       </div>
-      <div>
+      <div id="book">
         <h2>Book your golf transfer</h2>
         <EtoFrame />
       </div>
@@ -152,9 +153,5 @@ const faqSchema = {
     margin-top: auto;
     font-weight: 700;
     color: var(--brand);
-  }
-
-  .golf-book {
-    scroll-margin-top: 4rem;
   }
 </style>

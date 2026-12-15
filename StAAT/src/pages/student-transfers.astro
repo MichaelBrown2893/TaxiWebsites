@@ -1,11 +1,17 @@
 ---
-import { GraduationCap, Users } from '@lucide/astro';
+import { GraduationCap, Plane, Users } from '@lucide/astro';
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import FareTable from '../components/FareTable.astro';
 import Cta from '../components/Cta.astro';
 import studentsImage from '../assets/photos/students.jpg';
-import { airportFares } from '../data/business';
+import { airportFares, fareCoversWholeVehicle, farePerPerson, fareFor, fleet } from '../data/business';
+
+const groupSize = Math.max(...fleet.map((vehicle) => vehicle.passengers));
+const edinburghEach = farePerPerson(fareFor(airportFares, 'Edinburgh Airport'), groupSize);
+
+const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
+const gbpPence = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
 ---
 
 <Layout
@@ -17,6 +23,7 @@ import { airportFares } from '../data/business';
     title="Student airport transfers"
     lead="Arriving for term or flying home, we get University of St Andrews students and their luggage between the airport and St Andrews."
     image={studentsImage}
+    imagePosition="50% 10%"
   >
     <Cta onDark />
   </PageHero>
@@ -32,12 +39,53 @@ import { airportFares } from '../data/business';
         </p>
         <span class="icon-badge"><Users size={22} /></span>
         <h2>Share with friends</h2>
-        <p>Flying on the same day? Up to 8 of you can share one of our 8-seat vehicles for the same fixed fare.</p>
+        {
+          fareCoversWholeVehicle ? (
+            <p>
+              Flying on the same day? Up to {groupSize} of you can share one of our {groupSize}-seat vehicles for the
+              same fixed fare. Split {groupSize} ways, Edinburgh Airport comes to just{' '}
+              <strong>{gbpPence.format(edinburghEach)} each</strong>.
+            </p>
+          ) : (
+            <p>Flying on the same day? Travel together with up to {groupSize} of you in one of our vehicles.</p>
+          )
+        }
       </div>
-      <div>
+      <div class="prose">
+        <span class="icon-badge"><Plane size={22} /></span>
         <h2>Airport fares</h2>
-        <FareTable fares={airportFares} caption="Airport fares from St Andrews" />
-        <p class="note fares-note">Fixed fares, confirmed when you book.</p>
+        {
+          fareCoversWholeVehicle ? (
+            <div class="table-card">
+              <table class="fare-table split-table">
+                <caption class="visually-hidden">
+                  Airport fares from St Andrews, and each person's share when friends split the fare
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">From St Andrews to</th>
+                    <th scope="col">Fixed fare</th>
+                    <th scope="col">Each, if {groupSize} share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {airportFares.map((fare) => (
+                    <tr>
+                      <td>{fare.destination}</td>
+                      <td>{gbp.format(fare.price)}</td>
+                      <td>{gbpPence.format(farePerPerson(fare.price, groupSize))}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <FareTable fares={airportFares} caption="Airport fares from St Andrews" />
+          )
+        }
+        <p class="note fares-note">
+          Fixed fares, confirmed when you book.{fareCoversWholeVehicle && ' Each share is the fare split equally.'}
+        </p>
       </div>
     </div>
   </section>
@@ -50,5 +98,21 @@ import { airportFares } from '../data/business';
 
   .fares-note {
     margin-top: 0.9rem;
+  }
+
+  .split-table th:not(:first-child),
+  .split-table td:not(:first-child) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .split-table td:not(:first-child) {
+    font-weight: 800;
+    color: var(--brand-deep);
+  }
+
+  .split-table td:nth-child(2) {
+    font-weight: 600;
+    color: var(--muted);
   }
 </style>

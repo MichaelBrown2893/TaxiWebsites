@@ -2,7 +2,7 @@
 import { CalendarCheck, Mail, MapPin, Phone } from '@lucide/astro';
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
-import { business } from '../data/business';
+import { business, emailParts } from '../data/business';
 
 const { street, locality, region, postcode } = business.address;
 ---
@@ -37,7 +37,7 @@ const { street, locality, region, postcode } = business.address;
       <div class="card">
         <span class="icon-badge"><Mail size={22} /></span>
         <h2 class="card-heading">Email</h2>
-        <p><a class="email" href={`mailto:${business.email}`}>{business.email}</a></p>
+        <p><a class="email" href={`mailto:${business.email}`}>{emailParts.user}@<wbr />{emailParts.domain}</a></p>
       </div>
       <div class="card">
         <span class="icon-badge"><MapPin size={22} /></span>

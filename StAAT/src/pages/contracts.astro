@@ -3,7 +3,7 @@ import { Building2, FileText, Route, ShieldCheck } from '@lucide/astro';
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import contractsImage from '../assets/photos/contracts.jpg';
-import { business, driverChecks } from '../data/business';
+import { business, driverChecks, emailParts } from '../data/business';
 
 const reasons = [
   {
@@ -71,7 +71,7 @@ const reasons = [
   </section>
 
   <section class="section section-alt">
-    <div class="container grid grid-2">
+    <div class="container grid grid-2 grid-center">
       <div class="prose">
         <h2>Talk to us about a contract</h2>
         <p>
@@ -80,7 +80,7 @@ const reasons = [
         </p>
         <div class="actions">
           <a class="btn btn-dark" href={business.phone.href}>Call {business.phone.display}</a>
-          <a class="btn btn-ghost" href={`mailto:${business.email}`}>{business.email}</a>
+          <a class="btn btn-ghost btn-email" href={`mailto:${business.email}`}>{emailParts.user}@<wbr />{emailParts.domain}</a>
         </div>
       </div>
       <div class="card">
@@ -94,3 +94,11 @@ const reasons = [
     </div>
   </section>
 </Layout>
+
+<style>
+  .btn-email {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+</style>

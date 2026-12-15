@@ -101,3 +101,115 @@ test('sitemap and robots are published', async ({ request }) => {
   expect((await request.get('/sitemap-index.xml')).status()).toBe(200);
   expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap:');
 });
+
+test('no page scrolls sideways on a narrow phone', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'mobile only');
+  const width = 320;
+  await page.setViewportSize({ width, height: 640 });
+
+  for (const path of [...pages, '/blog/edinburgh-airport-to-st-andrews/', '/blog/golf-trips-from-st-andrews/']) {
+    await page.goto(path);
+    // Compare with the fixed viewport width: on mobile the layout viewport grows to fit overflowing content.
+    const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(pageWidth, path).toBeLessThanOrEqual(width);
+  }
+});
+
+test('Book online on a journey page lands on the booking form, clear of the header', async ({ page }) => {
+  await page.goto('/edinburgh-airport-to-st-andrews/');
+  await page.locator('.page-hero').getByRole('link', { name: 'Book online' }).click();
+  await expect(page).toHaveURL(/#book$/);
+
+  const heading = page.getByRole('heading', { name: 'Book your transfer' });
+  const headerBottom = await page.locator('.site-header').evaluate((el) => el.getBoundingClientRect().bottom);
+  // The page scrolls smoothly, so wait for the heading to settle just below the sticky header.
+  await expect
+    .poll(() =>
+      heading.evaluate((el, bottom) => {
+        const top = el.getBoundingClientRect().top;
+        return top >= bottom && top < window.innerHeight / 2;
+      }, headerBottom),
+    )
+    .toBe(true);
+});
+
+test('mobile menu opens and closes', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'mobile only');
+  await page.goto('/');
+
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  const toggle = page.getByRole('button', { name: 'Menu' });
+  await expect(nav).toBeHidden();
+
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(nav.getByRole('link', { name: 'Fares' })).toBeVisible();
+
+  await page.keyboard.press('Escape');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(nav).toBeHidden();
+});
+
+test('side-by-side columns line up', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'two-column layouts only appear on wider screens; checked here at several sizes');
+  test.setTimeout(120_000);
+  // Laptop, small laptop or landscape tablet, and a phone turned sideways.
+  const sizes = [
+    { width: 1440, height: 900 },
+    { width: 1024, height: 768 },
+    { width: 932, height: 430 },
+  ];
+  const problems: string[] = [];
+
+  for (const size of sizes) {
+    await page.setViewportSize(size);
+    for (const path of pages) {
+      await page.goto(path);
+      const found = await page.evaluate(() => {
+        const out: string[] = [];
+        const visible = (el: Element) => {
+          const r = el.getBoundingClientRect();
+          return r.width > 0 && r.height > 0;
+        };
+        const isCard = (el: Element) => /\b(card|callout)\b/.test(el.className);
+        const headingTop = (el: Element) => {
+          const h = [...el.querySelectorAll('h1, h2, h3, h4')].find(visible);
+          return h ? h.getBoundingClientRect().top : null;
+        };
+        const contentBox = (el: Element) => {
+          if (isCard(el)) return el.getBoundingClientRect();
+          const kids = [...el.querySelectorAll('*')].filter(visible).map((k) => k.getBoundingClientRect());
+          const top = Math.min(...kids.map((k) => k.top));
+          const bottom = Math.max(...kids.map((k) => k.bottom));
+          return { top, bottom };
+        };
+        for (const grid of document.querySelectorAll('main .grid')) {
+          const kids = [...grid.children].filter(visible);
+          // Only rows where columns actually sit side by side.
+          const row = kids.filter((k) => Math.abs(k.getBoundingClientRect().top - kids[0].getBoundingClientRect().top) < 30);
+          if (row.length < 2) continue;
+          const name = (grid.closest('section')?.querySelector('h2')?.textContent ?? grid.className).trim();
+          const cards = row.map(isCard);
+          const spread = (xs: number[]) => Math.max(...xs) - Math.min(...xs);
+          const heads = row.map(headingTop);
+          if (cards.every(Boolean)) {
+            const heights = row.map((k) => k.getBoundingClientRect().height);
+            if (spread(heights) > 2) out.push(`${name}: cards are different heights (${heights.map(Math.round).join(' vs ')})`);
+          }
+          if (cards.every((c) => c === cards[0]) && heads.every((h) => h !== null) && spread(heads as number[]) > 4) {
+            out.push(`${name}: headings are on different lines (${spread(heads as number[]).toFixed(0)}px apart)`);
+          }
+          if (!cards.every((c) => c === cards[0])) {
+            const boxes = row.map(contentBox);
+            const tops = boxes.map((b) => b.top);
+            const centres = boxes.map((b) => (b.top + b.bottom) / 2);
+            if (spread(tops) > 8 && spread(centres) > 8) out.push(`${name}: text and card share neither a top edge nor a centre line`);
+          }
+        }
+        return out;
+      });
+      problems.push(...found.map((f) => `${size.width}x${size.height} ${path} ${f}`));
+    }
+  }
+  expect(problems).toEqual([]);
+});

@@ -34,14 +34,14 @@ Bookings run through Easy Taxi Office at `app.standrewsairporttransfer.co.uk` wi
 
 ## Photo credits
 
-Scenery in `src/assets/photos/` is free for commercial use, with no attribution required. Credits are kept here in case they're needed.
+The stock photos in `src/assets/photos/` are free for commercial use, with no attribution required. Credits are kept here in case they're needed.
 
 | File | Shows | Photographer | Source |
 | --- | --- | --- | --- |
 | `hero.jpg` | Hamilton Grand and the St Andrews skyline from the dunes | Ryan Caven | [Unsplash](https://unsplash.com/photos/uFqaP53iuDI) |
-| `airport.jpg` | Storm clouds at Edinburgh Airport | Nick Fewings | [Unsplash](https://unsplash.com/photos/r_dT7gX_SsA) |
+| `airport.jpg` | A plane coming in to land against a blue sky | John McArthur | [Unsplash](https://unsplash.com/photos/8KLLgqHMAv4) |
 | `golf.jpg` | A green on the St Andrews links | Ryan Caven | [Unsplash](https://unsplash.com/photos/YflWkIZqRfM) |
-| `students.jpg` | Walking the St Andrews pier | Marina Lobato | [Unsplash](https://unsplash.com/photos/MF7fMmfBbwk) |
+| `students.jpg` | Packing a suitcase | Neakasa | [Unsplash](https://unsplash.com/photos/Ufkl-tWch_A) |
 | `contracts.jpg` | The R&A clubhouse clock | Ryan Caven | [Unsplash](https://unsplash.com/photos/DM5cgYc9nIY) |
 
 `vans.jpg` and the logo are the owner's own.

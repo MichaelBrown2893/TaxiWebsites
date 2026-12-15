@@ -26,6 +26,10 @@ export const business = {
 export type Fare = { destination: string; price: number; href?: string };
 
 // TODO(owner): confirm per vehicle or per person, MG5 vs Trafic price, one-way, and night/weekend rates.
+// The student page splits fares per person on the basis that one fare covers the whole vehicle, up to 8 passengers.
+// If the owner says fares are per person, or the 8-seater costs more, set this to false: the split disappears.
+export const fareCoversWholeVehicle = true;
+
 export const airportFares: Fare[] = [
   { destination: 'Edinburgh Airport', price: 165, href: '/edinburgh-airport-to-st-andrews/' },
   { destination: 'Glasgow Airport', price: 210, href: '/glasgow-airport-to-st-andrews/' },
@@ -43,6 +47,11 @@ export const localFaresViaSister: Fare[] = [
 ];
 
 export const meetAndGreetPrice = 20;
+
+/** Each person's share when a fixed fare is split equally, to the penny. */
+export function farePerPerson(price: number, people: number): number {
+  return Math.round((price / people) * 100) / 100;
+}
 export const perMileRate = 3;
 
 export function fareFor(fares: Fare[], destination: string): number {
@@ -74,3 +83,9 @@ export const fleet = [
 export const paymentMethods = ['Cash', 'Card in the car', 'Online in advance', 'Invoice or account', 'Bank transfer'];
 
 export const driverChecks = ['Fife Council licensed', 'PVG checked', 'Local knowledge', 'Regular vehicle inspections'];
+
+/** The email address split at the @, so pages can let it wrap there (user@<wbr>domain) instead of mid-word on phones. */
+export const emailParts = (() => {
+  const [user, domain] = business.email.split('@');
+  return { user, domain };
+})();

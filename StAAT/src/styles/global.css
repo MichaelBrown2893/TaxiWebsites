@@ -25,6 +25,13 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+@media (min-width: 48.01rem) and (max-width: 72rem) {
+  html {
+    scroll-padding-top: 8.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -201,6 +208,31 @@ p {
   max-width: 44rem;
 }
 
+/* A heading (or the icon above one) that starts a new part of a text column gets room above it,
+   so it reads as the start of the next part rather than the end of the last. */
+.prose > :is(p, ul, ol, div) + :is(h2, h3) {
+  margin-top: 2.25rem;
+}
+
+/* An icon has no built-in space above it the way a heading's line height does, so it needs a little more. */
+.prose > :is(p, ul, ol, div) + .icon-badge {
+  margin-top: 3rem;
+}
+
+.prose > .icon-badge {
+  display: grid;
+}
+
+/* Two columns of different heights: centre them on each other, e.g. a short text block beside a card. */
+.grid-center {
+  align-items: center;
+}
+
+/* A card beside a longer text column keeps its own height instead of stretching into empty space. */
+.grid > .aside-top {
+  align-self: start;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -310,6 +342,7 @@ p {
 
 .icon-badge {
   display: inline-grid;
+  flex-shrink: 0;
   place-items: center;
   width: 2.9rem;
   height: 2.9rem;
@@ -330,7 +363,6 @@ p {
 }
 
 .callout {
-  align-self: start;
   padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
   background: var(--brand-deep);
   border-radius: var(--radius);

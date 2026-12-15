@@ -2,10 +2,11 @@
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { Image, getImage } from 'astro:assets';
+import { Menu, X } from '@lucide/astro';
 import emblem from '../assets/emblem.png';
 import logoFull from '../assets/logo-full.png';
 import vans from '../assets/vans.jpg';
-import { business, airportFares, golfFares } from '../data/business';
+import { business, emailParts, airportFares, golfFares } from '../data/business';
 
 interface Props {
   title: string;
@@ -49,11 +50,11 @@ const localBusiness = {
     closes: '23:59',
   },
   sameAs: [business.facebook],
-  subOrganization: {
-    '@type': 'Organization',
-    name: business.sister.name,
-    url: business.sister.url,
-  },
+  // Calvin Cab is the same company's local taxi brand, not a separate organisation.
+  brand: [
+    { '@type': 'Brand', name: business.name, url: `${business.url}/` },
+    { '@type': 'Brand', name: business.sister.name, url: business.sister.url },
+  ],
   makesOffer: [...airportFares, ...golfFares].map((fare) => ({
     '@type': 'Offer',
     price: fare.price,
@@ -83,6 +84,7 @@ const { street, locality, region, postcode } = business.address;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -111,7 +113,12 @@ const { street, locality, region, postcode } = business.address;
             <span class="brand-bottom">Airport Transfer</span>
           </span>
         </a>
-        <nav class="site-nav" aria-label="Main">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <Menu size={20} class="menu-icon-open" />
+          <X size={20} class="menu-icon-close" />
+          Menu
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
           <ul class="nav-list">
             {
               nav.map((item) => (
@@ -140,7 +147,7 @@ const { street, locality, region, postcode } = business.address;
           <p class="footer-contact">
             <a href={business.phone.href}>{business.phone.display}</a>
             <a href={business.landline.href}>{business.landline.display}</a>
-            <a href={`mailto:${business.email}`}>{business.email}</a>
+            <a href={`mailto:${business.email}`}>{emailParts.user}@<wbr />{emailParts.domain}</a>
           </p>
           <p>{business.hours}</p>
         </div>
@@ -183,6 +190,24 @@ const { street, locality, region, postcode } = business.address;
       <a class="btn btn-primary" href="/book/">Book online</a>
       <a class="btn btn-ghost-light" href={business.phone.href}>Call</a>
     </div>
+
+    <script>
+      const header = document.querySelector('.site-header');
+      const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+
+      const setOpen = (open: boolean) => {
+        toggle?.setAttribute('aria-expanded', String(open));
+        header?.classList.toggle('menu-open', open);
+      };
+
+      toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+    </script>
   </body>
 </html>
 
@@ -332,6 +357,27 @@ const { street, locality, region, postcode } = business.address;
     display: none;
   }
 
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+    padding: 0.55rem 0.95rem;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--brand-deep);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-icon-open,
+  .menu-toggle[aria-expanded='false'] .menu-icon-close {
+    display: none;
+  }
+
   @media (max-width: 72rem) {
     .header-book {
       display: none;
@@ -363,6 +409,63 @@ const { street, locality, region, postcode } = business.address;
 
     body {
       padding-bottom: 4.5rem;
+    }
+  }
+
+  /* Phones, and short landscape screens: fold the menu behind a button so the sticky header stays one row.
+     Without JavaScript the menu stays open as a wrapped row. */
+  @media (max-width: 48rem), (max-width: 72rem) and (max-height: 32rem) {
+    /* Logo and Menu button share one row; the opened menu spans the full width below them. */
+    :global(.js) .header-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 0.75rem;
+    }
+
+    :global(.js) .site-nav {
+      grid-column: 1 / -1;
+    }
+
+    /* A slightly smaller emblem keeps "Airport Transfer" on one line next to the button on a 375px phone. */
+    .brand {
+      justify-self: start;
+    }
+
+    .brand img {
+      width: 68px;
+    }
+
+    :global(.js) .menu-toggle {
+      display: inline-flex;
+      padding: 0.5rem 0.8rem;
+    }
+
+    :global(.js) .site-nav {
+      display: none;
+    }
+
+    :global(.js) .menu-open .site-nav {
+      display: block;
+    }
+
+    :global(.js) .nav-list {
+      flex-direction: column;
+      gap: 0;
+      padding-bottom: 0.5rem;
+    }
+
+    :global(.js) .nav-list a {
+      padding: 0.75rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    :global(.js) .nav-list li:last-child a {
+      border-bottom-color: transparent;
+    }
+
+    :global(.js) .nav-list a[aria-current='page'] {
+      border-bottom-color: var(--line);
+      box-shadow: inset 3px 0 0 var(--accent);
     }
   }
 </style>

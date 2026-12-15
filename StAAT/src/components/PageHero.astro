@@ -7,10 +7,12 @@ interface Props {
   eyebrow?: string;
   lead?: string;
   image?: ImageMetadata;
+  /** CSS object-position for the banner crop, e.g. '50% 12%' to keep a face in frame. Defaults to the centre. */
+  imagePosition?: string;
   home?: boolean;
 }
 
-const { title, eyebrow, lead, image, home = false } = Astro.props;
+const { title, eyebrow, lead, image, imagePosition, home = false } = Astro.props;
 ---
 
 <section class:list={['page-hero', { 'has-image': image, 'page-hero-home': home }]}>
@@ -20,6 +22,7 @@ const { title, eyebrow, lead, image, home = false } = Astro.props;
         src={image}
         alt=""
         class="page-hero-img"
+        style={imagePosition ? `object-position: ${imagePosition}` : undefined}
         widths={[640, 1024, 1600, 2000]}
         sizes="100vw"
         loading="eager"

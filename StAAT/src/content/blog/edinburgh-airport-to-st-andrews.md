@@ -20,9 +20,9 @@ With St Andrews Airport Transfer you get:
 
 [See Edinburgh Airport transfers](/edinburgh-airport-to-st-andrews/)
 
-## Express bus: Stagecoach JET787
+## Express bus: Stagecoach 787
 
-Since May 2025, Stagecoach has run the JET787 between St Andrews and Edinburgh Airport. It runs up to every two hours and takes about 90 minutes, stopping at Guardbridge, Cupar, Auchtermuchty, Kinross Park & Ride and Halbeath Park & Ride on the way. The coaches have luggage space.
+Since May 2025, Stagecoach has run an express coach between St Andrews and Edinburgh Airport, launched as the JET787 and now listed as service 787. It runs about every two hours, including some early-morning and late-night journeys, and takes about 1 hour 30 minutes to 1 hour 45 minutes. It stops at Guardbridge, Cupar, Auchtermuchty, Gateside, Kinross Park & Ride and Halbeath Park & Ride on the way. The coaches have luggage space.
 
 It's a good budget option if the timetable fits your flight. Check the latest times with [Stagecoach](https://www.stagecoachbus.com/) before you travel.
 
@@ -30,19 +30,19 @@ It's a good budget option if the timetable fits your flight. Check the latest ti
 
 St Andrews doesn't have its own railway station. The nearest is Leuchars, around six miles from the town.
 
-The University of St Andrews suggests taking the tram from the airport to Edinburgh Gateway station, which links to Leuchars on the rail network. From Leuchars, Stagecoach bus 99 runs to St Andrews about every 15 minutes during the day and takes around 15 minutes, and there's a taxi rank at the station. A taxi from Leuchars to St Andrews with our sister company [Calvin Cab](https://calvincab.co.uk/fares/) is a fixed £20.
+The University of St Andrews suggests going from the airport to Edinburgh Gateway station, a stop on the airport tram line, and catching a train to Leuchars from there. From Leuchars, Stagecoach bus 99 runs to St Andrews about every 10 minutes during the day and takes around 12 minutes, and there's a taxi rank at the station. A taxi from Leuchars to St Andrews with our sister company [Calvin Cab](https://calvincab.co.uk/fares/) is a fixed £20.
 
 ## Which should you choose?
 
-| | Pre-booked transfer | JET787 bus | Train and bus |
+| | Pre-booked transfer | 787 bus | Train and bus |
 | --- | --- | --- | --- |
 | Door to door | Yes | No | No |
 | Changes | None | None | Two or more |
-| Journey time | About 1 hr 15 to 1 hr 30 | About 1 hr 30 | Depends on connections |
+| Journey time | About 1 hr 15 to 1 hr 30 | About 1 hr 30 to 1 hr 45 | Depends on connections |
 | Best for | Groups, golf clubs, delayed flights | Solo travellers with light luggage | Travellers already using the train |
 
 ## Book your transfer
 
 [Book online](/book/) and you'll see your fixed price before you confirm, or call 07817 461979.
 
-_Bus and rail details are from the [University of St Andrews](https://www.st-andrews.ac.uk/visiting/travel/) and [Stagecoach](https://www.stagecoachbus.com/news/east-scotland/2025/may/stagecoach-to-launch-new-jet787-service-from-monday-5th-may). Timetables change, so check before you travel._
+_Bus and rail details are from the [University of St Andrews](https://www.st-andrews.ac.uk/visiting/travel/), [Stagecoach](https://www.stagecoachbus.com/news/east-scotland/2025/may/stagecoach-to-launch-new-jet787-service-from-monday-5th-may) and Stagecoach's timetables as of December 2026. Timetables change, so check before you travel._

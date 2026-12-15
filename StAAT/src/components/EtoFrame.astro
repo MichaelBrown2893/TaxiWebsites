@@ -5,9 +5,15 @@ interface Props {
   page?: 'widget' | 'booking' | 'customer';
   title?: string;
   height?: number;
+  loading?: 'lazy' | 'eager';
 }
 
-const { page = 'widget', title = 'Book a St Andrews Airport Transfer', height = 620 } = Astro.props;
+const {
+  page = 'widget',
+  title = 'Book a St Andrews Airport Transfer',
+  height = 620,
+  loading = page === 'widget' ? 'lazy' : 'eager',
+} = Astro.props;
 
 const etoOrigin = 'https://app.standrewsairporttransfer.co.uk';
 const siteKey = '3f48ba862355b23edbba38f8836b96b4';
@@ -20,6 +26,7 @@ const src = `${etoOrigin}${paths[page]}?site_key=${siteKey}&lang=en-GB`;
     class="eto-frame"
     src={src}
     title={title}
+    loading={loading}
     scrolling="no"
     allow="geolocation"
     data-eto-origin={etoOrigin}

@@ -27,17 +27,17 @@ import vans from '../assets/vans.jpg';
       <div class="stack">
         <div class="card">
           <span class="icon-badge"><Users size={22} /></span>
-          <h3>2 × Renault Trafic</h3>
+          <h2 class="card-heading">2 × Renault Trafic</h2>
           <p>8 passengers each. Ideal for golf groups, families and friends travelling together.</p>
         </div>
         <div class="card">
           <span class="icon-badge"><Car size={22} /></span>
-          <h3>MG5</h3>
+          <h2 class="card-heading">MG5</h2>
           <p>Up to 4 passengers. Our electric or hybrid option.</p>
         </div>
         <div class="card">
           <span class="icon-badge"><Luggage size={22} /></span>
-          <h3>Luggage trailer</h3>
+          <h2 class="card-heading">Luggage trailer</h2>
           <p>For golf clubs and extra luggage when a group needs more space.</p>
         </div>
       </div>
@@ -48,6 +48,13 @@ import vans from '../assets/vans.jpg';
 <style>
   .fleet {
     align-items: start;
+  }
+
+  .card-heading {
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
   }
 
   .fleet-photo {
