@@ -20,6 +20,7 @@
 # environment variables
 **/.env
 **/.env.production
+**/.env.staging
 
 # macOS-specific files
 **/.DS_Store

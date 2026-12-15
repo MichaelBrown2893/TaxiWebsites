@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "playwright test",
+    "deploy:staging": "scripts/deploy-staging.sh",
     "astro": "astro"
   },
   "dependencies": {
