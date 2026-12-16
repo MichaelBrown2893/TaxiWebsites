@@ -13,9 +13,13 @@ interface Props {
   home?: boolean;
   /** A link back to the parent page, e.g. a golf course page back to Golf transfers. */
   back?: { href: string; label: string };
+  /** A visible photo credit, for photos whose licence asks for one (CC BY / CC BY-SA). */
+  credit?: PhotoCredit;
 }
 
-const { title, eyebrow, lead, image, imagePosition, home = false, back } = Astro.props;
+export type PhotoCredit = { author: string; source: string; license: string; licenseUrl: string };
+
+const { title, eyebrow, lead, image, imagePosition, home = false, back, credit } = Astro.props;
 ---
 
 <section class:list={['page-hero', { 'has-image': image, 'page-hero-home': home }]}>
@@ -49,4 +53,11 @@ const { title, eyebrow, lead, image, imagePosition, home = false, back } = Astro
     {lead && <p class="lead">{lead}</p>}
     <slot />
   </div>
+  {
+    image && credit && (
+      <p class="hero-credit">
+        Photo: <a href={credit.source}>{credit.author}</a>, <a href={credit.licenseUrl} rel="license">{credit.license}</a>
+      </p>
+    )
+  }
 </section>

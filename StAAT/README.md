@@ -34,7 +34,7 @@ Bookings run through Easy Taxi Office at `app.standrewsairporttransfer.co.uk` wi
 
 ## Photo credits
 
-The stock photos in `src/assets/photos/` are free for commercial use, with no attribution required. Credits are kept here in case they're needed.
+The photos in `src/assets/photos/` are free for commercial use. The Unsplash ones need no attribution; credits are kept here in case they're needed. The two course photos (Carnoustie and Gleneagles) are from Geograph under CC BY-SA 2.0, which **does** require a visible credit: their pages show one in the banner (the `imageCredit` prop on `JourneyPage`). Keep it if you move or reuse those photos.
 
 | File | Shows | Photographer | Source |
 | --- | --- | --- | --- |
@@ -44,5 +44,7 @@ The stock photos in `src/assets/photos/` are free for commercial use, with no at
 | `golf.jpg` | A green on the St Andrews links | Ryan Caven | [Unsplash](https://unsplash.com/photos/YflWkIZqRfM) |
 | `students.jpg` | Packing a suitcase | Neakasa | [Unsplash](https://unsplash.com/photos/Ufkl-tWch_A) |
 | `contracts.jpg` | The R&A clubhouse clock | Ryan Caven | [Unsplash](https://unsplash.com/photos/DM5cgYc9nIY) |
+| `carnoustie.jpg` | The 18th green of the Championship Course, Carnoustie, with the Barry Burn. Carnoustie page banner | Jim Smillie | [Geograph](https://www.geograph.org.uk/photo/4747170), CC BY-SA 2.0 (credit shown on the page) |
+| `gleneagles.jpg` | Gleneagles golf course towards Whether Hill and the Ochils (cropped). Gleneagles page banner | Les Hull | [Geograph](https://www.geograph.org.uk/photo/6662209), CC BY-SA 2.0 (credit shown on the page) |
 
 `vans.jpg` and the logo are the owner's own.

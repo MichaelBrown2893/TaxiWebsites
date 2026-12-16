@@ -1,6 +1,6 @@
 ---
 import JourneyPage from '../../components/JourneyPage.astro';
-import golfImage from '../../assets/photos/golf.jpg';
+import carnoustieImage from '../../assets/photos/carnoustie.jpg';
 import { business, fareFor, golfFares, golfIncluded, paymentSummary } from '../../data/business';
 
 const fare = fareFor(golfFares, 'Carnoustie');
@@ -31,7 +31,13 @@ const faqs = [
   eyebrow="Golf transfer"
   title="St Andrews to Carnoustie"
   lead={`A golf transfer from St Andrews to Carnoustie Golf Links at a fixed price from £${fare}, with room for your clubs.`}
-  image={golfImage}
+  image={carnoustieImage}
+  imageCredit={{
+    author: 'Jim Smillie',
+    source: 'https://www.geograph.org.uk/photo/4747170',
+    license: 'CC BY-SA 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+  }}
   destination="Carnoustie"
   fare={fare}
   journeyTime="Under an hour"

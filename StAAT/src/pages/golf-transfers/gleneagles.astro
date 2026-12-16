@@ -1,6 +1,6 @@
 ---
 import JourneyPage from '../../components/JourneyPage.astro';
-import golfImage from '../../assets/photos/golf.jpg';
+import gleneaglesImage from '../../assets/photos/gleneagles.jpg';
 import { business, fareFor, golfFares, golfIncluded, paymentSummary } from '../../data/business';
 
 const fare = fareFor(golfFares, 'Gleneagles');
@@ -32,7 +32,14 @@ const faqs = [
   eyebrow="Golf transfer"
   title="St Andrews to Gleneagles"
   lead={`A golf transfer from St Andrews to Gleneagles at a fixed price from £${fare}, with room for your clubs.`}
-  image={golfImage}
+  image={gleneaglesImage}
+  imagePosition="75% 50%"
+  imageCredit={{
+    author: 'Les Hull',
+    source: 'https://www.geograph.org.uk/photo/6662209',
+    license: 'CC BY-SA 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+  }}
   destination="Gleneagles"
   fare={fare}
   journeyTime={journeyTime}

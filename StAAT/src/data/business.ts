@@ -32,9 +32,9 @@ export const business = {
 
 export type Fare = { destination: string; price: number; href?: string };
 
-// Confirmed by the owner (Dec 2026): prices are fixed (not metered), per journey (each way, not return), cover the
-// whole vehicle, and are the same whether the MG5 or a Renault Trafic is sent. The prices listed are the minimum
-// ("from"): the exact fixed price depends on the customer's requirements, quoted on the booking form or by phone.
+// Confirmed by the owner (Dec 2026): prices are fixed (not metered), per journey (each way, not return) and cover the
+// whole vehicle. They are NOT always the same for every vehicle, but the site doesn't mention that (owner's choice,
+// Dec 2026). The prices listed are the minimum ("from"): the exact fixed price depends on the customer's requirements, quoted on the booking form or by phone.
 // The only listed extra is meet-and-greet.
 
 // The prices come from the owner's Google Sheet: scripts/prices.mjs checks it and writes src/data/prices.json, and

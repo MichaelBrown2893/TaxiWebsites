@@ -549,6 +549,23 @@ p {
   text-decoration: underline;
 }
 
+.hero-credit {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.4rem;
+  margin: 0;
+  font-size: 0.72rem;
+  color: rgb(255 255 255 / 0.75);
+}
+
+.hero-credit a {
+  color: inherit;
+}
+
+.hero-credit a:hover {
+  color: #fff;
+}
+
 .page-hero-home {
   display: flex;
   align-items: center;
